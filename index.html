@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2457e6">
+<title>컴퓨터네트워킹 기말 5지선다 문제은행</title>
+<!--
+  컴퓨터네트워킹 기말 대비 5지선다 문제은행 (단일 HTML · 오프라인 · 모바일 대응)
+  - 출제 근거: 중간고사 이후 수업 과제 5문항 + 2022/2023/2024 기출 회상 목록 + 강의 PDF(D·M·N·T·A)
+  - 문제 추가 방법: 맨 아래 add("주제id",[ {q:문제, o:[[보기,해설]×5], a:정답 인덱스(0~4), e:풀이, k:핵심, r:근거}, ... ]);
+-->
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#18212d;--sub:#5d6878;--line:#e1e6ee;--chip:#eef1f6;--pri:#2457e6;--pri2:#e7edff;--ok:#138a43;--ok2:#e4f6eb;--no:#d32f2f;--no2:#fdeaea;--hw:#7c3aed;--hw2:#f1eaff;--ex:#b45309;--ex2:#fff3e0;--sh:0 2px 12px rgba(16,24,40,.06)}
+@media(prefers-color-scheme:dark){:root{--bg:#0e131a;--card:#171e27;--ink:#e6ebf2;--sub:#98a4b5;--line:#283241;--chip:#202936;--pri:#6f98ff;--pri2:#1d2a47;--ok:#3ccf7f;--ok2:#12301f;--no:#ff7373;--no2:#3a1a1c;--hw:#b69bff;--hw2:#2a2145;--ex:#f5b14c;--ex2:#3a2a12;--sh:none}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:disabled{cursor:default}
+h1,h2,h3,h4{line-height:1.35}
+.top{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.tr{display:flex;align-items:center;gap:8px;max-width:760px;margin:0 auto;padding:10px 12px}
+.tr h1{flex:1;min-width:0;margin:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{flex:none;border:1px solid var(--line);background:var(--chip);border-radius:10px;padding:6px 10px;font-size:14px;font-weight:700;min-height:38px}
+.sc{flex:none;font-size:13px;font-weight:800;color:var(--sub)}.sc.ok{color:var(--ok)}.sc.no{color:var(--no)}
+.pg{height:4px;background:var(--line)}.pg i{display:block;height:100%;background:var(--pri);transition:width .25s}
+.wrap{max-width:760px;margin:0 auto;padding:14px 12px calc(96px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:var(--sh)}
+.card h2{margin:0 0 6px;font-size:19px}.card h3{margin:0 0 10px;font-size:16px}
+.hero p{margin:0 0 12px;color:var(--sub);font-size:14.5px;word-break:keep-all}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stats div{background:var(--chip);border-radius:12px;padding:10px 4px;text-align:center}
+.stats b{display:block;font-size:20px}.stats span{font-size:12px;color:var(--sub)}
+.sh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.sh h3{margin:0}
+.mini{display:flex;gap:4px;flex-wrap:wrap}.mini button{border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:4px 9px;font-size:13px}
+.lbl{margin:12px 0 8px;font-size:13px;font-weight:700;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--chip);border-radius:999px;padding:7px 12px;font-size:14px;min-height:40px;text-align:left}
+.chip small{margin-left:6px;font-size:12px;opacity:.75}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.seg{display:flex;gap:4px;background:var(--chip);border-radius:12px;padding:4px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;padding:9px 4px;font-size:14px;color:var(--sub);min-height:40px}
+.seg button.on{background:var(--card);color:var(--ink);font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.swrow{display:flex;align-items:center;justify-content:space-between;padding:12px 0 0;margin-top:12px;border-top:1px solid var(--line);font-size:15px}
+.sw{position:relative;width:50px;height:30px;border:0;border-radius:99px;background:var(--line);padding:0;flex:none}
+.sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .2s}
+.sw.on{background:var(--pri)}.sw.on i{left:23px}
+.btn{display:block;width:100%;margin-top:14px;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:800;background:var(--pri);color:#fff;min-height:52px}
+.btn.ghost{background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .btn{margin-top:8px;font-size:15px}
+details.card summary{font-weight:800;cursor:pointer}
+.src p{font-size:14px;margin:10px 0 0;word-break:keep-all}
+.muted{color:var(--sub);font-size:13.5px}
+.link{display:block;margin:6px auto 20px;border:0;background:none;color:var(--sub);text-decoration:underline;font-size:14px;padding:10px}
+.qh{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--pri2);color:var(--pri)}
+.tag.hw{background:var(--hw2);color:var(--hw)}.tag.ex{background:var(--ex2);color:var(--ex)}
+.star{border:0;background:none;font-size:24px;line-height:1;padding:2px 4px;color:var(--sub);min-width:40px;min-height:40px}
+.star.on{color:#f5b301}
+.stem{font-size:17px;font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
+.qn{color:var(--pri);font-weight:800}
+.box{margin:10px 0 2px;padding:10px 12px;border:1px dashed var(--sub);border-radius:12px;background:var(--chip);font-size:15px;font-weight:500;line-height:1.7}
+.tw{overflow-x:auto;margin:10px 0 2px}
+.tbl{border-collapse:collapse;width:100%;min-width:360px;font-size:13.5px;font-weight:500}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 4px;text-align:center}
+.tbl th{background:var(--chip)}
+u{text-decoration-thickness:2px;text-underline-offset:3px}
+sup{font-size:.7em}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.55;min-height:52px;word-break:keep-all;overflow-wrap:anywhere;transition:border-color .15s,background .15s}
+.opt:disabled{opacity:1;color:var(--ink)}
+.opt .num{flex:none;font-weight:800;color:var(--pri);font-size:18px;line-height:1.35}
+.opt.sel{border-color:var(--pri);background:var(--pri2)}
+.opt.ok{border-color:var(--ok);background:var(--ok2)}.opt.ok .num{color:var(--ok)}
+.opt.no{border-color:var(--no);background:var(--no2)}.opt.no .num{color:var(--no)}
+.opt.dim{opacity:.55}
+@media(hover:hover){.opt:not(:disabled):hover{border-color:var(--pri)}}
+.verdict{margin-top:16px;padding:12px 14px;border-radius:14px;font-weight:800;font-size:16px}
+.verdict.ok{background:var(--ok2);color:var(--ok)}.verdict.no{background:var(--no2);color:var(--no)}
+.exp h4{margin:18px 0 8px;font-size:15px}
+.exp p{margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ol li{background:var(--chip);border-radius:12px;padding:10px 12px;font-size:14.5px;word-break:keep-all;overflow-wrap:anywhere}
+.ol li.ok{background:var(--ok2)}.ol li.no{background:var(--no2)}
+.bd{display:inline-block;margin-left:6px;padding:0 7px;border-radius:6px;font-size:12px;font-weight:800;color:#fff;vertical-align:1px}
+.bd.ok{background:var(--ok)}.bd.no{background:var(--no)}
+.key{border-left:4px solid var(--pri);background:var(--pri2);border-radius:0 12px 12px 0;padding:10px 12px;font-size:14.5px;font-weight:600;word-break:keep-all}
+.ref{margin-top:12px!important;font-size:12.5px;color:var(--sub)}
+.hint{font-size:13px;color:var(--sub);text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;gap:8px;background:var(--card);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.bar button{flex:1;max-width:240px;min-height:48px;border:1px solid var(--line);background:var(--chip);border-radius:12px;font-size:15px;font-weight:800}
+.bar button.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.bar button:disabled{opacity:.4}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:760px;max-height:78vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;margin-top:8px}
+.grid button{min-height:46px;border:1px solid var(--line);background:var(--chip);border-radius:10px;font-weight:800}
+.grid .ok{background:var(--ok2);color:var(--ok);border-color:var(--ok)}.grid .no{background:var(--no2);color:var(--no);border-color:var(--no)}.grid .ans{background:var(--pri2);color:var(--pri);border-color:var(--pri)}.grid .cur{outline:3px solid var(--pri);outline-offset:1px}
+.lg{font-size:12.5px;color:var(--sub);margin:12px 0 0}.lg .ok{color:var(--ok)}.lg .no{color:var(--no)}.lg .an{color:var(--pri)}
+.score{text-align:center}.big{font-size:46px;font-weight:900;color:var(--pri);line-height:1.1}.big small{font-size:20px;color:var(--sub)}.pct{font-weight:800;margin-top:6px}.score p{margin:8px 0 0;color:var(--sub)}
+.trow{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:14px}.trow .nm{flex:1.3;min-width:0;word-break:keep-all}.meter{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--ok)}.trow b{flex:none;min-width:36px;text-align:right}
+.wls{display:flex;flex-direction:column;gap:8px}
+.wl{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--chip);border-radius:12px;padding:11px 12px;min-height:48px}
+.wl span{flex:1;font-size:14px}.wl em{font-style:normal;font-size:13px;color:var(--no);font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:rgba(20,24,32,.92);color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;white-space:nowrap}
+@media(max-width:380px){.stats b{font-size:17px}.stem{font-size:16px}.opt{font-size:15px}}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:20px">불러오는 중…</p></div>
+<noscript><p style="padding:20px">이 문제은행은 JavaScript가 켜진 브라우저에서 동작합니다.</p></noscript>
+
+<script>
+/* ===================== 앱 로직 ===================== */
+const CN=["①","②","③","④","⑤"];
+const TOPICS=[
+ {id:"proto",name:"프로토콜의 필요성",grp:"과제",src:"수업 과제 1번"},
+ {id:"cclass",name:"IPv4 C 클래스",grp:"과제",src:"수업 과제 2번"},
+ {id:"routing",name:"라우팅",grp:"과제",src:"수업 과제 3번"},
+ {id:"port",name:"잘 알려진 포트 번호",grp:"과제",src:"수업 과제 4번"},
+ {id:"hs",name:"3-way 핸드셰이킹",grp:"과제",src:"수업 과제 5번"},
+ {id:"gbn",name:"GBN-ARQ",grp:"기출",src:"기출 2022·2023·2024 1번"},
+ {id:"node",name:"숨겨진·노출된 노드",grp:"기출",src:"기출 2022 2번·2023 5번·2024 3번"},
+ {id:"mac",name:"MAC 주소·IP 비교",grp:"기출",src:"기출 2022 3번·2023 3번·2024 6번"},
+ {id:"aclass",name:"IPv4 A 클래스",grp:"기출",src:"기출 2022 4번·2023 4번"},
+ {id:"iphdr",name:"IPv4 헤더(식별·TTL·프로토콜)",grp:"기출",src:"기출 2022 5번·2023 2번·2024 4번"},
+ {id:"cc",name:"TCP 혼잡제어",grp:"기출",src:"기출 2022 6번·2023 6번·2024 5번"},
+ {id:"beb",name:"이진지수 백오프",grp:"기출",src:"기출 2024 2번"},
+ {id:"mail",name:"SMTP·POP3·IMAP",grp:"기출",src:"기출 2022·2023·2024 7번"}
+];
+const BANK=[];
+function add(t,arr){let n=BANK.filter(x=>x.t===t).length;arr.forEach(q=>{q.t=t;q.id=t+"-"+(++n);BANK.push(q);});}
+
+const KEY="cn-final-mcq-v1";
+const store={res:{},star:{},sel:[],opt:{mode:"practice",count:0,sq:false,so:false}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){store.res=s.res||{};store.star=s.star||{};store.sel=s.sel||[];Object.assign(store.opt,s.opt||{});}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+
+let S=null,navOpen=false;
+const app=document.getElementById("app");
+const tp=id=>TOPICS.find(t=>t.id===id);
+const fmt=s=>String(s).replace(/\^(\w+)/g,"<sup>$1</sup>");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const right=it=>it.pick!==null&&it.perm[it.pick]===it.q.a;
+const toTop=()=>window.scrollTo(0,0);
+function toast(m){const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1700);}
+function rec(it){const r=store.res[it.q.id]||{c:0,w:0};const ok=right(it);ok?r.c++:r.w++;r.last=ok;store.res[it.q.id]=r;save();}
+
+function begin(qs,label,lim){
+ if(!qs.length){toast("풀 문제가 없습니다");return;}
+ const o=store.opt;let list=qs.slice();
+ if(lim&&o.count&&o.count<list.length){const keep=new Set(shuffle(list).slice(0,o.count));list=list.filter(q=>keep.has(q));}
+ if(o.sq)list=shuffle(list);
+ S={label,mode:o.mode,i:0,done:false,items:list.map(q=>({q,pick:null,perm:o.so?shuffle([0,1,2,3,4]):[0,1,2,3,4]}))};
+ navOpen=false;vQuiz();toTop();
+}
+
+function vHome(){
+ S=null;navOpen=false;
+ const R=store.res,sel=new Set(store.sel),o=store.opt;
+ const ok=q=>R[q.id]&&R[q.id].last;
+ const solved=BANK.filter(q=>R[q.id]).length,good=BANK.filter(ok).length;
+ const bad=BANK.filter(q=>R[q.id]&&!R[q.id].last).length,stars=BANK.filter(q=>store.star[q.id]).length;
+ const pool=BANK.filter(q=>sel.has(q.t)).length,n=o.count&&o.count<pool?o.count:pool;
+ const chips=g=>TOPICS.filter(t=>t.grp===g).map(t=>{const qs=BANK.filter(q=>q.t===t.id);return `<button class="chip${sel.has(t.id)?" on":""}" data-act="tp" data-v="${t.id}">${t.name}<small>${qs.filter(ok).length}/${qs.length}</small></button>`;}).join("");
+ const seg=(act,cur,list)=>`<div class="seg">${list.map(([v,l])=>`<button class="${String(cur)===String(v)?"on":""}" data-act="${act}" data-v="${v}">${l}</button>`).join("")}</div>`;
+ const sw=(k,l)=>`<div class="swrow"><span>${l}</span><button class="sw${o[k]?" on":""}" data-act="sw" data-v="${k}" aria-pressed="${!!o[k]}" aria-label="${l}"><i></i></button></div>`;
+ app.innerHTML=`
+<header class="top"><div class="tr"><h1>🖧 컴퓨터네트워킹 기말 · 5지선다 문제은행</h1></div></header>
+<main class="wrap">
+ <section class="card hero">
+  <h2>교수 출제 관점 문제은행</h2>
+  <p>중간고사 이후 수업 과제 5문항과 2022~2024 기출 반복 주제를 5지선다로 바꿨습니다. 모든 문항에 <b>풀이 · 보기별 해석 · 핵심 정리 · 출제 근거</b>가 있습니다.</p>
+  <div class="stats"><div><b>${BANK.length}</b><span>전체 문항</span></div><div><b>${solved}</b><span>푼 문항</span></div><div><b>${good}</b><span>최근 정답</span></div><div><b>${bad}</b><span>오답 노트</span></div></div>
+ </section>
+ <section class="card">
+  <div class="sh"><h3>출제 범위</h3><div class="mini"><button data-act="sel" data-v="all">전체</button><button data-act="sel" data-v="과제">과제</button><button data-act="sel" data-v="기출">기출</button><button data-act="sel" data-v="none">해제</button></div></div>
+  <p class="lbl">📘 수업 과제 (중간고사 이후)</p><div class="chips">${chips("과제")}</div>
+  <p class="lbl">📕 기출 반복 주제 (2022~2024)</p><div class="chips">${chips("기출")}</div>
+ </section>
+ <section class="card">
+  <h3>풀이 설정</h3>
+  <p class="lbl">모드</p>${seg("mode",o.mode,[["practice","연습 · 즉시 채점"],["exam","시험 · 마지막 채점"]])}
+  <p class="lbl">문항 수</p>${seg("cnt",o.count,[[0,"전체"],[10,"10"],[20,"20"],[30,"30"]])}
+  ${sw("sq","문제 순서 섞기")}${sw("so","보기 순서 섞기")}
+  <button class="btn" data-act="start"${pool?"":" disabled"}>▶ 선택 범위 풀기 · ${n}문항</button>
+  <div class="two"><button class="btn ghost" data-act="wrongs"${bad?"":" disabled"}>📒 오답 노트 ${bad}</button><button class="btn ghost" data-act="stars"${stars?"":" disabled"}>★ 별표 ${stars}</button></div>
+ </section>
+ <details class="card"><summary>📚 출제 근거 · 사용법</summary><div class="src">
+  <p><b>수업 과제</b> 1) 프로토콜의 필요성 2) 소규모 네트워크의 IPv4 C 클래스 3) 라우팅 4) 잘 알려진 포트 번호 5) SYN·ACK 3-way 핸드셰이킹</p>
+  <p><b>2022</b> GBN ARQ · 숨겨진/노출된 노드 · MAC 주소 · A클래스 ID 범위·호스트 · IPv4 헤더(식별·라이프타임·프로토콜) · 느린 출발·혼잡 회피 · SMTP/POP3/IMAP</p>
+  <p><b>2023</b> GBN-ARQ · IPv4 헤더 3필드 · MAC · A클래스 · 숨겨진/노출된 노드 · 혼잡제어 3알고리즘 · SMTP/POP3/IMAP</p>
+  <p><b>2024</b> GBN-ARQ · CSMA/CD 이진지수 백오프 · 노출/숨겨진 노드 · IPv4 헤더(프로토콜·라이프타임) · 느린 출발·혼잡 회피 · MAC·IP · SMTP/POP3/IMAP</p>
+  <p class="muted">근거 쪽수: D=6.데이터링크, M=7.MAC 프로토콜, N=8.네트워크 계층, T=9.전송 계층, A=10.응용 계층 강의 PDF. 풀이는 강의 표기 관례(예: GBN의 ACK n = n번을 기대)를 따르고, 자료끼리 숫자가 다른 곳(IP Protocol 번호 등)은 표준값을 함께 적었습니다. 서술형 기출·과제를 바꾼 연습 문제이며 실제 출제를 보장하지는 않습니다.</p>
+  <p class="muted">연습 모드는 보기를 누르면 바로 채점·해설, 시험 모드는 끝까지 푼 뒤 한꺼번에 채점합니다. 기록과 별표는 이 기기의 브라우저에 저장되고, 틀린 문제는 오답 노트에 모입니다. PC에서는 숫자키 1~5와 ←/→ 키도 쓸 수 있습니다.</p>
+ </div></details>
+ <button class="link" data-act="reset">학습 기록 초기화</button>
+</main>`;
+}
+
+function vQuiz(scrollExp){
+ const it=S.items[S.i],q=it.q,t=tp(q.t),n=S.items.length,ans=it.perm.indexOf(q.a);
+ const show=S.done||(S.mode==="practice"&&it.pick!==null);
+ const answered=S.items.filter(x=>x.pick!==null).length,score=S.items.filter(right).length;
+ const status=(S.mode==="practice"||S.done)?`<span class="sc ok">✔${score}</span><span class="sc no">✘${answered-score}</span>`:`<span class="sc">응답 ${answered}/${n}</span>`;
+ const opts=it.perm.map((oi,j)=>{let c="opt";if(show)c+=j===ans?" ok":j===it.pick?" no":" dim";else if(j===it.pick)c+=" sel";
+  return `<button class="${c}" data-act="pick" data-v="${j}"${show?" disabled":""}><span class="num">${CN[j]}</span><span>${fmt(q.o[oi][0])}</span></button>`;}).join("");
+ let exp="";
+ if(show){
+  const ok=right(it);
+  const vd=it.pick===null?`미응답 · 정답은 ${CN[ans]}`:ok?`⭕ 정답입니다! (${CN[ans]})`:`❌ 오답입니다 · 내 선택 ${CN[it.pick]} → 정답 ${CN[ans]}`;
+  const li=it.perm.map((oi,j)=>{const isA=oi===q.a,mine=j===it.pick;return `<li class="${isA?"ok":mine?"no":""}"><b>${CN[j]}</b>${isA?'<span class="bd ok">정답</span>':""}${mine&&!isA?'<span class="bd no">내 선택</span>':""} ${fmt(q.o[oi][1])}</li>`;}).join("");
+  exp=`<div id="vd" role="status" class="verdict ${ok?"ok":"no"}">${vd}</div><div class="exp"><h4>📝 풀이</h4><p>${fmt(q.e)}</p><h4>🔍 보기별 해석</h4><ul class="ol">${li}</ul><h4>📌 핵심 정리</h4><div class="key">${fmt(q.k)}</div><p class="ref">출제 근거 · ${t.src}${q.r?" · "+q.r:""}</p></div>`;
+ }
+ const last=S.i===n-1;
+ const rb=!last?`<button class="pri" data-act="next">다음 ▶</button>`:S.done?`<button class="pri" data-act="result">결과 보기</button>`:`<button class="pri" data-act="finish">${S.mode==="exam"?"제출·채점":"결과 보기"}</button>`;
+ const grid=navOpen?S.items.map((x,j)=>{let c=(S.done||S.mode==="practice")?(x.pick===null?(S.done?"no":""):(right(x)?"ok":"no")):(x.pick!==null?"ans":"");if(j===S.i)c+=" cur";return `<button class="${c}" data-act="go" data-v="${j}">${j+1}</button>`;}).join(""):"";
+ app.innerHTML=`
+<header class="top"><div class="tr"><button class="ib" data-act="home">⌂ 홈</button><h1>${S.label} · ${S.mode==="exam"?"시험":"연습"}</h1>${status}${S.done?'<button class="ib" data-act="result">결과</button>':""}</div><div class="pg"><i style="width:${(S.i+1)/n*100}%"></i></div></header>
+<main class="wrap">
+ <article class="card">
+  <div class="qh"><div class="tags"><span class="tag ${t.grp==="과제"?"hw":"ex"}">${t.src}</span><span class="tag">${t.name}</span></div><button class="star${store.star[q.id]?" on":""}" data-act="star" aria-label="별표">${store.star[q.id]?"★":"☆"}</button></div>
+  <div class="stem"><span class="qn">Q${S.i+1}.</span> ${fmt(q.q)}</div>
+  <div class="opts">${opts}</div>
+  ${exp}
+ </article>
+ ${S.mode==="exam"&&!S.done?'<p class="hint">시험 모드: 답을 고르고 넘어가세요. 마지막 문항에서 제출하면 채점과 해설이 열립니다.</p>':""}
+</main>
+<nav class="bar"><button data-act="prev"${S.i?"":" disabled"}>◀ 이전</button><button data-act="nav">${S.i+1} / ${n} ☰</button>${rb}</nav>
+${navOpen?`<div class="modal" data-act="close"><div class="sheet"><div class="sh"><h3>문항 이동</h3><button class="ib" data-act="close">닫기</button></div><div class="grid">${grid}</div><p class="lg"><span class="ok">■</span> 정답 <span class="no">■</span> 오답 <span class="an">■</span> 응답함</p></div></div>`:""}`;
+ if(scrollExp){const el=document.getElementById("vd");if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"center"}),80);}
+}
+
+function vResult(){
+ navOpen=false;
+ const n=S.items.length,ok=S.items.filter(right).length,pct=Math.round(ok*100/n);
+ const by={};S.items.forEach(x=>{const b=by[x.q.t]||(by[x.q.t]={o:0,n:0});b.n++;if(right(x))b.o++;});
+ const rows=Object.keys(by).map(id=>{const b=by[id],p=Math.round(b.o*100/b.n);return `<div class="trow"><span class="nm">${tp(id).name}</span><span class="meter"><i style="width:${p}%"></i></span><b>${b.o}/${b.n}</b></div>`;}).join("");
+ const wr=S.items.map((x,j)=>[x,j]).filter(([x])=>!right(x));
+ const wl=wr.length?wr.map(([x,j])=>`<button class="wl" data-act="go" data-v="${j}"><b>Q${j+1}</b><span>${tp(x.q.t).name}</span><em>${x.pick===null?"미응답":"오답"} ›</em></button>`).join(""):'<p class="muted">틀린 문제가 없습니다. 완벽해요! 🎉</p>';
+ const msg=pct>=90?"시험장에 가도 되겠습니다! 🎉":pct>=70?"좋습니다. 틀린 주제의 해설만 한 번 더 보세요.":pct>=50?"핵심 정리 박스를 중심으로 개념을 다시 다지세요.":"연습 모드로 주제별로 다시 풀어 보세요.";
+ app.innerHTML=`
+<header class="top"><div class="tr"><button class="ib" data-act="home">⌂ 홈</button><h1>결과 · ${S.label}</h1></div></header>
+<main class="wrap">
+ <section class="card score"><div class="big">${ok}<small> / ${n}</small></div><div class="pct">100점 환산 ${pct}점</div><p>${msg}</p></section>
+ <section class="card"><h3>주제별 결과</h3>${rows}</section>
+ <section class="card"><h3>틀린 문제 ${wr.length}개 · 눌러서 해설 보기</h3><div class="wls">${wl}</div></section>
+ ${wr.length?'<button class="btn" data-act="again" data-v="wrong">틀린 문제만 다시 풀기</button>':""}
+ <button class="btn ghost" data-act="again" data-v="all">같은 문제 다시 풀기</button>
+ <button class="btn ghost" data-act="home">홈으로</button>
+</main>`;
+}
+
+const A={
+ tp(v){const s=new Set(store.sel);s.has(v)?s.delete(v):s.add(v);store.sel=[...s];save();vHome();},
+ sel(v){store.sel=v==="none"?[]:TOPICS.filter(t=>v==="all"||t.grp===v).map(t=>t.id);save();vHome();},
+ mode(v){store.opt.mode=v;save();vHome();},
+ cnt(v){store.opt.count=+v;save();vHome();},
+ sw(v){store.opt[v]=!store.opt[v];save();vHome();},
+ start(){begin(BANK.filter(q=>store.sel.includes(q.t)),"선택 범위",true);},
+ wrongs(){begin(BANK.filter(q=>store.res[q.id]&&!store.res[q.id].last),"오답 노트");},
+ stars(){begin(BANK.filter(q=>store.star[q.id]),"별표 문제");},
+ reset(){if(confirm("풀이 기록과 별표를 모두 지울까요?")){store.res={};store.star={};save();vHome();toast("기록을 초기화했습니다");}},
+ home(){if(S&&S.mode==="exam"&&!S.done&&S.items.some(x=>x.pick!==null)&&!confirm("시험을 그만두고 홈으로 갈까요? (채점되지 않습니다)"))return;vHome();toTop();},
+ pick(v){if(!S||S.done)return;const it=S.items[S.i];v=+v;
+  if(S.mode==="practice"){if(it.pick!==null)return;it.pick=v;rec(it);vQuiz(true);}
+  else{it.pick=v;vQuiz();}},
+ prev(){if(S.i>0){S.i--;vQuiz();toTop();}},
+ next(){if(S.i<S.items.length-1){S.i++;vQuiz();toTop();}},
+ nav(){navOpen=true;vQuiz();},
+ close(){navOpen=false;vQuiz();},
+ go(v){S.i=+v;navOpen=false;vQuiz();toTop();},
+ star(){const id=S.items[S.i].q.id;if(store.star[id])delete store.star[id];else store.star[id]=1;save();vQuiz();toast(store.star[id]?"별표에 추가했습니다":"별표를 해제했습니다");},
+ finish(){const un=S.items.filter(x=>x.pick===null).length;
+  if(S.mode==="exam"){if(un&&!confirm(`미응답 ${un}문항이 있습니다. 이대로 채점할까요?`))return;S.items.forEach(rec);}
+  else if(un&&!confirm(`아직 풀지 않은 문항이 ${un}개 있습니다. 결과를 볼까요?`))return;
+  S.done=true;vResult();toTop();},
+ result(){navOpen=false;vResult();toTop();},
+ again(v){const qs=v==="wrong"?S.items.filter(x=>!right(x)).map(x=>x.q):S.items.map(x=>x.q);begin(qs,v==="wrong"?"틀린 문제 다시":S.label);}
+};
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b||b.disabled)return;if(b.classList.contains("modal")&&e.target.closest(".sheet"))return;const f=A[b.dataset.act];if(f)f(b.dataset.v);});
+document.addEventListener("keydown",e=>{if(!S||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==="Escape"&&navOpen){A.close();return;}if(!document.querySelector(".opts"))return;if(/^[1-5]$/.test(e.key))A.pick(+e.key-1);else if(e.key==="ArrowRight")A.next();else if(e.key==="ArrowLeft")A.prev();});
+document.addEventListener("DOMContentLoaded",()=>{if(!store.sel.length)store.sel=TOPICS.map(t=>t.id);vHome();});
+</script>
+
+<!-- ===================== 문제 데이터 (주제별 블록) ===================== -->
+<script>
+add("proto",[
+{q:"프로토콜(protocol)에 대한 설명으로 가장 옳은 것은?",
+o:[["두 컴퓨터를 물리적으로 잇는 케이블과 커넥터의 규격만을 뜻한다.","물리적 연결은 통신의 일부일 뿐이다. 프로토콜은 메시지 형식·순서·처리 절차까지 약속한다."],
+["같은 제조사 장비끼리만 통신하도록 제한하는 보안 장치이다.","정반대다. 기종·제조사가 달라도 통신할 수 있게 하는 공통 규약이다."],
+["서로 다른 시스템의 개체 사이에서 데이터를 성공적으로 전송하기 위해 무엇을·언제·어떻게 통신할지 정한 통신 규약이다.","정답. 강의의 정의 그대로이며 ‘무엇·언제·어떻게’가 약속의 내용이다."],
+["전송 속도를 높이는 것이 프로토콜의 유일한 목적이다.","속도는 부수 효과일 수 있지만 핵심은 공통 규약과 호환성이다."],
+["송신 측만 규칙을 지키면 되고 수신 측은 규칙을 몰라도 된다.","양쪽이 같은 규칙을 공유해야 같은 의미로 해석할 수 있다."]],
+a:2,
+e:"강의는 프로토콜을 ‘서로 다른 시스템의 개체 간에 데이터를 성공적으로 전송하기 위한 통신 규약’으로 정의한다. 선으로 연결되는 것과, 상대의 메시지를 같은 뜻으로 이해하고 요청·응답 순서를 맞추는 것은 별개의 문제다. 그래서 무엇을(데이터·메시지 형식), 언제(순서·시점), 어떻게(처리 절차) 통신할지 양쪽이 미리 약속해야 한다.",
+k:"서술형 골격: 정의(통신 규약) → 필요 상황(이기종 시스템) → 약속 내용(무엇·언제·어떻게) → 효과(계층화·표준 인터페이스 → 호환성)",
+r:"강의 N 4~5쪽"},
+
+{q:"프로토콜이 필요한 이유로 옳은 것만을 &lt;보기&gt;에서 고른 것은?<div class='box'>ㄱ. 네트워크에는 기종과 제조업체가 서로 다른 시스템이 함께 연결된다.<br>ㄴ. 공통 규칙이 없으면 상대가 데이터를 다르게 해석하거나 요청·응답 순서가 어긋날 수 있다.<br>ㄷ. 계층별 역할과 표준 인터페이스를 정하면 다른 업체의 시스템끼리도 호환될 수 있다.<br>ㄹ. 케이블만 연결되면 메시지의 의미와 처리 절차는 자동으로 맞춰진다.</div>",
+o:[["ㄱ, ㄷ","ㄴ도 옳은 이유인데 빠졌다."],
+["ㄱ, ㄴ, ㄷ","정답. ㄱ(이기종 환경), ㄴ(해석·절차 불일치), ㄷ(계층화·호환성) 모두 필요성의 근거다."],
+["ㄴ, ㄹ","ㄹ은 틀린 진술이고 ㄱ·ㄷ이 빠졌다."],
+["ㄱ, ㄷ, ㄹ","ㄹ이 틀렸다. 물리적 연결만으로 의미·절차는 맞춰지지 않는다."],
+["ㄱ, ㄴ, ㄷ, ㄹ","ㄹ이 틀린 진술이므로 전부 고를 수 없다."]],
+a:1,
+e:"ㄱ은 필요 상황, ㄴ은 규약이 없을 때 생기는 문제, ㄷ은 계층화·표준화로 얻는 효과다. ㄹ은 ‘연결’과 ‘통신 규약’을 혼동한 문장이다. 과제 1번 답안에 ‘물리적 연결 ≠ 통신 가능’이라는 대비를 넣으면 필요성이 선명해진다.",
+k:"‘서로 통신하기 위해 필요하다’로 끝내면 이유가 순환한다 → 규칙이 없을 때 생기는 문제(해석 불일치·절차 불일치)를 반드시 쓴다.",
+r:"강의 N 4~5쪽"},
+
+{q:"프로토콜의 계층화·표준화에 대한 설명으로 <u>옳지 않은</u> 것은?",
+o:[["복잡한 통신 과정을 기능별 계층으로 나누어 각 계층의 역할을 분리할 수 있다.","옳은 설명. 계층화의 1차 효과는 복잡성 분리다."],
+["각 계층의 표준 인터페이스를 따르면 서로 다른 업체의 시스템끼리도 호환될 수 있다.","옳은 설명. 표준 인터페이스가 호환성의 근거다."],
+["TCP/IP는 서로 다른 기종의 컴퓨터가 인터넷에서 통신하도록 채택된 공통 규약의 대표 예다.","옳은 설명. 강의 N 5쪽이 이 맥락에서 TCP/IP를 소개한다."],
+["계층화하면 계층 사이의 약속(인터페이스)이 필요 없어지므로 제조사마다 마음대로 구현해도 항상 호환된다.","정답(틀린 진술). 계층화는 계층 간 인터페이스를 ‘정의’하는 것이며, 그 표준을 따라야 호환된다."],
+["‘정상 수신이면 ACK, 오류면 NAK, NAK를 받으면 재전송’처럼 조건별 동작을 미리 정해 두는 것도 프로토콜 규칙의 예다.","옳은 설명. 강의 N 4쪽 그림의 예다. 단, 모든 프로토콜이 NAK를 쓴다는 뜻은 아니다."]],
+a:3,
+e:"계층화의 핵심은 ‘기능 분담 + 계층 간 표준 인터페이스’다. 인터페이스가 표준으로 정해져 있기 때문에 서로 다른 업체가 만든 구현이 맞물린다. 인터페이스가 필요 없어진다는 진술은 계층화의 의미를 정반대로 이해한 것이다. 강의의 TCP/IP 구분에서 IP는 패킷을 목적지까지 전달하고, TCP는 흐름·오류 제어와 재전송으로 신뢰성 있는 전달을 맡는다.",
+k:"계층화 = 복잡성 분리 + 표준 인터페이스 → 이기종 호환. ‘속도가 반드시 빨라진다’, ‘인터페이스가 없어진다’는 함정.",
+r:"강의 N 4~5쪽"}
+]);
+</script>
+
+<script>
+add("cclass",[
+{q:"클래스 기반 IPv4 주소 체계에서 <b>C 클래스</b>에 대한 설명으로 옳은 것은?",
+o:[["맨 앞 3비트가 110이며 첫 옥텟은 192~223이고, 기본 마스크는 255.255.255.0(/24)이다.","정답. 11000000(192)~11011111(223), 네트워크 24비트·호스트 8비트다."],
+["맨 앞 2비트가 10이며 첫 옥텟은 128~191이다.","B 클래스의 특징이다(기본 /16)."],
+["네트워크 부분이 8비트, 호스트 부분이 24비트이다.","A 클래스의 구조다. C는 네트워크 24비트·호스트 8비트."],
+["첫 옥텟이 224~239이며 멀티캐스트에 사용한다.","D 클래스(1110)의 설명이다."],
+["기본 마스크가 255.255.0.0이고 네트워크당 호스트를 65,534개까지 둘 수 있다.","B 클래스(/16, 2^16 − 2)의 값이다."]],
+a:0,
+e:"C 클래스는 선두 비트 110으로 식별한다. 첫 옥텟을 2진수로 쓰면 110xxxxx이므로 최소 11000000 = 192, 최대 11011111 = 223이다. 앞 24비트(세 옥텟)가 네트워크, 마지막 8비트가 호스트라서 기본 마스크는 255.255.255.0(/24)이다. 한 네트워크의 호스트 수가 적어 소규모 네트워크에 쓰인다.",
+k:"A: 0 / 1~126 / /8 · B: 10 / 128~191 / /16 · C: 110 / 192~223 / /24 · D: 1110 / 224~239 멀티캐스트",
+r:"강의 N 24~28쪽"},
+
+{q:"C 클래스에서 ‘만들 수 있는 네트워크 번호의 수’와 ‘한 네트워크에 할당할 수 있는 일반 호스트 수’를 바르게 짝지은 것은?",
+o:[["2^24 = 16,777,216개 / 256개","네트워크 부분 24비트를 모두 가변으로 본 오류이고, 256에는 네트워크·브로드캐스트 주소가 포함된다."],
+["2^21 = 2,097,152개 / 256개","네트워크 수는 맞지만 호스트 수에서 2개(전부 0, 전부 1)를 빼야 한다."],
+["2^24 = 16,777,216개 / 254개","호스트 수는 맞지만 110으로 고정된 3비트를 빼지 않았다."],
+["2^21 = 2,097,152개 / 2^8 − 2 = 254개","정답. 24비트 중 110을 뺀 21비트가 가변 번호이고, 호스트 8비트에서 2개를 제외한다."],
+["2^14 = 16,384개 / 65,534개","B 클래스(가변 14비트, 호스트 16비트)의 값이다."]],
+a:3,
+e:"네트워크 부분은 24비트지만 그중 맨 앞 3비트는 C 클래스임을 나타내는 110으로 고정된다. 따라서 서로 다른 네트워크 번호를 만드는 비트는 24 − 3 = 21비트이고 2^21 = 2,097,152개다. 호스트 ID 8비트의 조합은 256개지만, 호스트 비트가 모두 0인 네트워크 주소와 모두 1인 브로드캐스트 주소를 빼서 254개를 할당한다.",
+k:"24(네트워크 부분 길이) = 3(고정 110) + 21(가변 번호). 256(주소 개수) − 2 = 254(할당 가능 호스트).",
+r:"강의 N 25·28쪽"},
+
+{q:"IP 주소 200.100.100.100을 <b>기본 C 클래스 마스크</b>로 해석한 것으로 옳은 것은?",
+o:[["네트워크 주소 200.100.0.0, 브로드캐스트 주소 200.100.255.255","/16(B 클래스 방식)으로 계산했다."],
+["네트워크 주소 200.100.100.0, 브로드캐스트 주소 200.100.100.255, 호스트 범위 .1~.254","정답. /24이므로 앞 세 옥텟이 네트워크, 마지막 옥텟이 호스트다."],
+["200.100.100.100 자체가 네트워크 주소이다.","호스트 ID가 100(전부 0이 아님)이므로 일반 호스트 주소다."],
+["사용 가능한 호스트 범위는 200.100.100.0~200.100.100.255의 256개다.",".0(네트워크)과 .255(브로드캐스트)는 호스트에 할당하지 않는다."],
+["이 주소에서 호스트 ID는 200.100.100이고 네트워크 ID는 100이다.","반대로 말했다. 네트워크 부분이 200.100.100, 호스트 ID가 100이다."]],
+a:1,
+e:"첫 옥텟 200은 192~223이므로 C 클래스다. 기본 마스크 255.255.255.0과 AND하면 네트워크 주소는 200.100.100.0이다. 호스트 비트(마지막 옥텟)를 모두 1로 만들면 브로드캐스트 200.100.100.255이고, 그 사이 .1~.254의 254개가 일반 호스트 주소다.",
+k:"‘호스트 수 254개’와 ‘이 주소의 호스트 ID 100’을 혼동하지 말 것.",
+r:"강의 N 28·32~33쪽"},
+
+{q:"C 클래스와 서브넷에 관한 설명으로 <u>옳지 않은</u> 것은?",
+o:[["첫 옥텟이 192인 주소와 223인 주소는 모두 C 클래스이다.","옳은 설명. 192~223 양 끝을 포함한다."],
+["첫 옥텟이 224인 주소는 C 클래스가 아니라 D 클래스이다.","옳은 설명. 224 = 11100000으로 1110으로 시작한다."],
+["C 클래스의 네트워크 부분은 24비트이지만, 서로 다른 네트워크 번호를 만드는 가변 비트는 21비트이다.","옳은 설명. 24 = 3(110) + 21."],
+["클래스 기반 체계에서 C 클래스는 한 네트워크의 호스트 수가 적어 소규모 네트워크에 알맞다.","옳은 설명. 네트워크당 254개 호스트."],
+["192.168.10.130/26처럼 프리픽스가 명시되어도 C 클래스 범위의 주소이므로 일반 호스트 수는 254개이다.","정답(틀린 진술). /26이면 호스트 비트가 6개라 2^6 − 2 = 62개다."]],
+a:4,
+e:"254개는 ‘기본 /24’라는 조건에서만 성립한다. 192.168.10.130/26은 마스크 255.255.255.192, 블록 크기 64이므로 130이 속한 128~191 블록에서 네트워크 192.168.10.128, 브로드캐스트 192.168.10.191, 호스트 .129~.190의 62개가 된다. 문제에 프리픽스가 주어지면 클래스 기본값보다 그 프리픽스가 우선한다.",
+k:"프리픽스 /p → 호스트 비트 h = 32 − p → 일반 호스트 2^h − 2. /24:254 · /25:126 · /26:62 · /27:30 · /28:14",
+r:"강의 N 27~28·34~39쪽"}
+]);
+</script>
+
+<script>
+add("routing",[
+{q:"라우팅(routing)에 대한 설명으로 가장 옳은 것은?",
+o:[["같은 LAN 안에서 MAC 주소만으로 프레임을 전달하는 데이터링크 계층의 기능이다.","같은 링크 안의 프레임 전달은 데이터링크 계층의 일이다. 라우팅은 네트워크 사이의 경로 결정이다."],
+["수신 호스트 안에서 어느 응용 프로그램에 데이터를 넘길지 포트 번호로 정하는 기능이다.","전송 계층 포트의 역할이다."],
+["송신 호스트에서 수신 호스트까지 패킷이 지나갈 경로를 결정하는 네트워크 계층의 기능이다.","정답. 목적지 네트워크를 확인하고 다음 홉을 골라 중계하는 과정이 라우팅이다."],
+["도메인 이름을 IP 주소로 바꾸는 기능이다.","DNS의 역할이다."],
+["라우터라는 장치 자체를 가리키는 말로, 라우팅 프로토콜과 같은 뜻이다.","라우팅=기능, 라우터=장치, 라우팅 프로토콜=라우터끼리 경로 정보를 교환하는 규약으로 서로 다르다."]],
+a:2,
+e:"라우팅은 IP 주소(논리 주소)를 기준으로 서로 다른 네트워크 사이에서 패킷의 경로를 정하는 네트워크 계층 기능이다. 라우터는 수신지 IP로 목적지 네트워크를 확인하고 라우팅 테이블에서 다음 홉과 출력 인터페이스를 고른다. 경로상의 각 라우터가 이를 반복해 패킷이 목적지 네트워크에 도달한다.",
+k:"기능(라우팅) / 장치(라우터) / 규약(라우팅 프로토콜: RIP·OSPF·BGP)을 구별해서 쓴다.",
+r:"강의 N 16·51~56쪽"},
+
+{q:"강의(N 56쪽)에 제시된, 라우터가 IPv4 패킷을 받아 다음 링크로 중계하는 과정을 순서대로 나열한 것은?<div class='box'>ㄱ. 라우팅 테이블을 검색해 다음 홉과 출력 인터페이스를 결정한다.<br>ㄴ. 새 링크에 맞는 데이터링크 헤더를 붙여 다음 홉으로 내보낸다.<br>ㄷ. 수신지 IP 주소와 서브넷 마스크를 AND 연산해 목적지 네트워크를 확인한다.<br>ㄹ. TTL을 1 감소시키고 IPv4 헤더 검사합을 다시 계산한다.</div>",
+o:[["ㄷ → ㄱ → ㄹ → ㄴ","정답. 목적지 확인 → 경로 검색 → 헤더 갱신 → 새 프레임으로 전송."],
+["ㄱ → ㄷ → ㄴ → ㄹ","목적지 네트워크를 알아야 테이블을 검색할 수 있고, 내보낸 뒤에는 헤더를 고칠 수 없다."],
+["ㄷ → ㄴ → ㄱ → ㄹ","경로(다음 홉)를 정하기 전에 내보낼 수는 없다."],
+["ㄴ → ㄷ → ㄱ → ㄹ","전송이 첫 단계일 수 없다."],
+["ㄷ → ㄱ → ㄴ → ㄹ","TTL·검사합 갱신은 패킷을 내보내기 전에 해야 한다."]],
+a:0,
+e:"라우터는 ① 수신지 IP와 마스크의 AND로 목적지 네트워크를 구하고 ② 라우팅 테이블에서 다음 홉·출력 인터페이스를 찾는다. ③ 중계가 가능하면 TTL을 1 줄이고, TTL이 바뀐 헤더의 검사합을 다시 계산한다. ④ 다음 링크에 맞는 데이터링크 헤더(새 MAC 주소)로 감싸 내보낸다. 경로상의 라우터마다 이 과정이 반복된다. 참고로 강의 원문의 ‘논리합 AND’는 논리곱(AND)을 뜻한다.",
+k:"목적지 확인 → 테이블 검색(다음 홉·인터페이스) → TTL −1·검사합 갱신 → 링크 헤더 교체 후 전송",
+r:"강의 N 56쪽"},
+
+{q:"어떤 라우터의 라우팅 테이블이 다음과 같다. 수신지 IP가 <b>192.168.30.45</b>인 패킷을 받았을 때의 처리로 옳은 것은? (NAT 없음)<div class='tw'><table class='tbl'><tr><th>목적지 네트워크</th><th>마스크</th><th>다음 홉</th><th>인터페이스</th></tr><tr><td>192.168.20.0</td><td>255.255.255.0</td><td>10.0.0.2</td><td>e1</td></tr><tr><td>192.168.30.0</td><td>255.255.255.0</td><td>10.0.0.6</td><td>e2</td></tr></table></div>",
+o:[["다음 홉 10.0.0.2, 인터페이스 e1로 보낸다.","192.168.30.45 AND 255.255.255.0 = 192.168.30.0이므로 첫 번째 항목이 아니다."],
+["IP 헤더의 수신지 주소를 다음 홉 10.0.0.6으로 바꿔서 보낸다.","다음 홉은 ‘누구에게 프레임을 넘길지’일 뿐, IP 수신지 주소는 바꾸지 않는다."],
+["목적지 네트워크를 192.168.30.45로 판단해 일치 항목이 없으므로 폐기한다.","마스크를 적용하면 네트워크는 192.168.30.0이고 두 번째 항목과 일치한다."],
+["다음 홉 10.0.0.6, 출력 인터페이스 e2로 보내며 IP 수신지 주소는 192.168.30.45 그대로 둔다.","정답. AND 결과 192.168.30.0 → 두 번째 항목."],
+["10.0.0.6에 도착하면 그 라우터가 최종 목적지이므로 더 이상 중계되지 않는다.","10.0.0.6은 다음 홉 라우터일 뿐이다. 최종 목적지는 192.168.30.45다."]],
+a:3,
+e:"192.168.30.45에 /24 마스크를 AND하면 192.168.30.0이므로 두 번째 경로를 쓴다. 강의의 테이블 항목은 목적지 네트워크·마스크·다음 홉·전송 인터페이스로 구성된다. 다음 홉 주소는 다음 링크에서 프레임을 받을 라우터를 가리키며, 그 라우터의 MAC 주소로 프레임을 만든다. IP 수신지 주소는 NAT가 없으면 끝까지 유지된다.",
+k:"목적지 네트워크 ≠ 다음 홉 ≠ 최종 목적지 호스트. IP 주소는 종단 유지, MAC은 홉마다 교체.",
+r:"강의 N 55~56쪽 (경로표 수치는 연습용)"},
+
+{q:"정적 라우팅과 동적 라우팅에 대한 설명으로 <u>옳지 않은</u> 것은?",
+o:[["정적 라우팅은 관리자가 경로를 라우팅 테이블에 수동으로 등록한다.","옳은 설명."],
+["최적 경로란 항상 물리적 거리가 가장 짧은 경로이므로, 지연·대역폭·신뢰성·부하는 경로 선택에 고려하지 않는다.","정답(틀린 진술). 강의는 지연·대역폭·신뢰성·부하율 등을 경로 평가 요소(메트릭)로 제시한다."],
+["정적 라우팅은 규모가 작고 트래픽이 예측 가능한 네트워크에 알맞다.","옳은 설명. 대신 변경이 생기면 관리자가 직접 고쳐야 한다."],
+["동적 라우팅은 라우터끼리 라우팅 프로토콜로 정보를 교환해 테이블을 자동으로 갱신한다.","옳은 설명. 대신 정보 교환·계산 오버헤드가 생긴다."],
+["강의는 RIP를 거리벡터 방식, OSPF를 링크상태 방식의 대표 예로 소개한다.","옳은 설명. RIP는 홉 수 기반·30초 주기 갱신이다."]],
+a:1,
+e:"정적 라우팅은 단순하고 예측 가능하지만 변화에 수동으로 대응해야 하고, 동적 라우팅은 규모가 크거나 변화가 잦은 망에서 자동 갱신의 이점이 있다. ‘최적’의 기준은 메트릭에 따라 달라지므로 물리적 거리만으로 결정된다고 단정할 수 없다. 거리벡터(RIP)는 이웃과 거리 정보를 교환하고, 링크상태(OSPF)는 링크 정보를 전파해 토폴로지 전체를 바탕으로 경로를 계산한다.",
+k:"정적 = 수동·소규모·예측 가능 / 동적 = 프로토콜 교환·자동 갱신·대규모. RIP = 거리벡터, OSPF = 링크상태(AS 내부), BGP = AS 간",
+r:"강의 N 55~56·89~99쪽"}
+]);
+</script>
+
+<script>
+add("port",[
+{q:"TCP/UDP 포트 번호에 대한 설명으로 옳은 것은?",
+o:[["32비트 값이며 0~65535 전체가 잘 알려진 포트이다.","32비트는 IPv4 주소의 길이다. 포트는 16비트이고, 잘 알려진 포트는 그중 일부 범위다."],
+["8비트 값으로 0~255 범위를 사용한다.","8비트는 IP 헤더의 Protocol·TTL 필드 길이다."],
+["포트 번호만 알면 IP 주소 없이도 인터넷에서 목적지 호스트를 찾을 수 있다.","호스트는 IP 주소로 찾고, 포트는 그 호스트 안의 응용을 구별한다."],
+["잘 알려진 포트는 1024~49151 범위이다.","1024~49151은 IANA 기준 등록 포트 범위다. 강의의 잘 알려진 포트는 0~1023이다."],
+["16비트 값으로 전체 범위는 0~65535이고, 이 중 0~1023을 잘 알려진 포트라 한다.","정답. 16비트이므로 2^16 = 65,536개 값(0~65535)을 쓸 수 있다."]],
+a:4,
+e:"포트 번호는 호스트 안에서 통신할 응용 프로그램(프로세스·서비스)을 식별하는 16비트 번호다. 따라서 0~65535를 쓸 수 있고, 주요 인터넷 서비스에 미리 정해 둔 0~1023을 잘 알려진 포트라 한다. IP 주소가 ‘어느 호스트인가’, 포트가 ‘그 호스트의 어느 응용인가’를 가리키며, IP 주소와 포트를 합친 것을 소켓 주소라 한다.",
+k:"MAC 48비트(링크) · IPv4 32비트(호스트) · 포트 16비트(응용). 잘 알려진 포트 = 0~1023, 최댓값 65535 ≠ 개수 65536",
+r:"강의 N 12~13쪽 · T 11~13쪽"},
+
+{q:"서비스와 강의에 제시된 대표 포트 번호의 연결이 <b>모두</b> 옳은 것은?",
+o:[["FTP 제어 20 – SMTP 25 – DNS 53 – HTTP 80 – POP3 110","FTP 제어 연결은 21이다. 20은 (능동 모드) 데이터 연결 예에서 쓰인다."],
+["FTP 제어 21 – SMTP 110 – DNS 53 – HTTP 80 – POP3 25","SMTP(25)와 POP3(110)를 서로 바꿔 썼다."],
+["FTP 제어 21 – SMTP 25 – DNS 53 – HTTP 80 – POP3 110","정답. 강의(T 13쪽) 표의 대응 그대로다."],
+["FTP 제어 21 – SMTP 25 – DNS 53 – HTTP 443 – POP3 110","443은 HTTPS다. HTTP는 80이다."],
+["FTP 제어 21 – SMTP 25 – DNS 67 – HTTP 80 – POP3 143","67은 DHCP 서버, 143은 IMAP이다. DNS는 53, POP3는 110이다."]],
+a:2,
+e:"강의에서 기억할 대표 포트는 FTP 데이터 20(능동 모드 예)·제어 21, TELNET 23, SMTP 25, DNS 53, DHCP 67(서버)/68(클라이언트), HTTP 80, POP3 110, IMAP 143, SNMP 161, HTTPS 443이다. 메일 세 프로토콜(SMTP 25 · POP3 110 · IMAP 143)은 매년 나온 기출 7번과도 직접 연결된다.",
+k:"20/21 FTP · 23 TELNET · 25 SMTP · 53 DNS · 67/68 DHCP · 80 HTTP · 110 POP3 · 143 IMAP · 161 SNMP · 443 HTTPS",
+r:"강의 T 13쪽 · A 14~29쪽"},
+
+{q:"클라이언트가 소스 포트 <b>50719</b>를 사용해 HTTPS 서버(포트 443)에 접속한다. 요청과 응답 세그먼트의 포트로 옳은 것은?",
+o:[["요청: 출발 50719 → 목적 443 / 응답: 출발 443 → 목적 50719","정답. 응답에서는 출발지와 목적지 포트가 서로 바뀐다(강의 T 46·49쪽 덤프)."],
+["요청과 응답 모두 출발 443 → 목적 50719","요청은 클라이언트가 보내므로 출발 포트가 50719여야 한다."],
+["클라이언트도 소스 포트를 443으로 맞춰야 접속할 수 있다.","클라이언트는 임시 포트를 쓴다. 443은 서버의 서비스 포트일 뿐이다."],
+["요청: 출발 50719 → 목적 80 / 응답: 출발 80 → 목적 50719","80은 HTTP다. HTTPS는 443이다."],
+["응답할 때 서버는 443이 아닌 새 임의 포트를 출발 포트로 사용한다.","연결은 양쪽 소켓(IP+포트) 쌍으로 식별되므로 응답의 출발 포트는 443이다."]],
+a:0,
+e:"클라이언트는 서버의 서비스 포트(443)를 수신지 포트로 지정하고, 응답을 받을 자신의 임시 포트(50719)를 소스 포트로 쓴다. 서버의 응답에서는 소스 443 → 수신지 50719로 방향만 바뀐다. 하나의 TCP 연결은 송신 IP·송신 포트·수신 IP·수신 포트의 네 요소로 구분되므로, 서버 포트가 같아도 클라이언트 포트가 다르면 다른 연결이다.",
+k:"‘서버 포트 = 443’이 ‘클라이언트 소스 포트도 443’을 뜻하지 않는다. 요청과 응답은 포트 방향이 반대.",
+r:"강의 T 25~27·46·49쪽"},
+
+{q:"포트 번호와 응용 서비스에 대한 설명으로 <u>옳지 않은</u> 것은?",
+o:[["IMAP은 TCP 143번을 사용한다.","옳은 설명."],
+["TELNET은 TCP 23번을 사용한다.","옳은 설명."],
+["SNMP는 강의 자료에서 UDP 161번으로 제시된다.","옳은 설명. MIB를 이용한 네트워크 장치 관리 프로토콜이다."],
+["DHCP는 서버와 클라이언트가 모두 TCP 68번을 사용한다.","정답(틀린 진술). DHCP는 UDP이고 서버 67번, 클라이언트 68번이다."],
+["한 호스트가 웹과 메일 서비스를 함께 제공해도 포트(80, 25 등)로 어느 서비스인지 구별할 수 있다.","옳은 설명. IP는 호스트를, 포트는 그 안의 서비스를 구별한다."]],
+a:3,
+e:"DHCP는 UDP 기반이며 서버가 67번, 클라이언트가 68번에서 메시지를 받는다. 처음 주소를 받는 클라이언트는 자기 IP도 DHCP 서버도 모르므로 요청을 브로드캐스트한다. 강의 분류에서 FTP·HTTP·TELNET·SMTP·POP3·IMAP은 TCP, DHCP·SNMP는 UDP를 쓴다.",
+k:"UDP 대표: DNS 53(TCP도 가능) · DHCP 67/68 · SNMP 161. ‘IP Protocol = 6(TCP)’과 ‘포트 80(HTTP)’은 서로 다른 필드!",
+r:"강의 A 14·27~29쪽"}
+]);
+</script>
+
+<script>
+add("hs",[
+{q:"TCP 3-way 핸드셰이킹의 순서와 방향으로 옳은 것은?",
+o:[["클라이언트→서버 SYN, 서버→클라이언트 ACK, 클라이언트→서버 SYN","서버의 확인(ACK)과 서버 자신의 연결 요청(SYN)은 두 번째 세그먼트에 함께 실린다."],
+["클라이언트→서버 SYN, 서버→클라이언트 SYN+ACK, 클라이언트→서버 ACK","정답. (SYN, ACK) 플래그는 (1,0) → (1,1) → (0,1)이다."],
+["클라이언트→서버 ACK, 서버→클라이언트 SYN, 클라이언트→서버 SYN+ACK","연결 요청(SYN)이 먼저 와야 한다."],
+["클라이언트→서버 SYN, 서버→클라이언트 SYN+ACK, 클라이언트→서버 FIN","FIN은 연결 종료에 쓰는 플래그다."],
+["클라이언트→서버 SYN, 서버→클라이언트 ACK, 서버→클라이언트 SYN, 클라이언트→서버 ACK","ACK와 SYN을 따로 보내면 4번 교환이 된다. 3-way는 이 둘을 SYN+ACK 하나로 합친다."]],
+a:1,
+e:"① 클라이언트가 SYN(SYN=1, ACK=0)으로 연결을 요청하며 자신의 초기 순서 번호를 알린다. ② 서버는 그 요청을 확인하는 ACK와 자신의 연결 요청 SYN을 한 세그먼트(SYN=1, ACK=1)에 담아 보낸다. ③ 클라이언트가 서버의 SYN에 대한 ACK(SYN=0, ACK=1)를 보내면 연결이 확립된다. 이 교환으로 양쪽은 서로의 요청을 확인하고 순서 번호를 동기화한다.",
+k:"SYN → SYN+ACK → ACK. 두 번째 메시지의 SYN을 빼먹는 것이 감점 1순위.",
+r:"강의 T 19~20쪽"},
+
+{q:"클라이언트의 초기 순서 번호(ISN)는 <b>1300</b>, 서버의 ISN은 <b>9000</b>이다. 데이터 없는 3-way 핸드셰이킹에서 <b>세 번째 세그먼트</b>(클라이언트의 ACK)의 SEQ와 ACK 번호는?",
+o:[["SEQ = 1300, ACK = 9000","SYN이 순서 번호 1을 소비한다는 점을 빠뜨렸다."],
+["SEQ = 1301, ACK = 9000","서버의 SYN도 번호 1을 소비하므로 서버 쪽 다음 기대 번호는 9001이다."],
+["SEQ = 1302, ACK = 9001","1을 소비한 것은 SYN 하나뿐이다. 세 번째 세그먼트의 SEQ는 x+1 = 1301이다."],
+["SEQ = 9001, ACK = 1301","서버와 클라이언트의 번호를 바꿨다. 클라이언트의 SEQ는 클라이언트 번호 공간을 쓴다."],
+["SEQ = 1301, ACK = 9001","정답. SEQ = x+1, ACK = y+1."]],
+a:4,
+e:"① 클라이언트 SYN: SEQ = 1300(ACK 플래그 0). ② 서버 SYN+ACK: SEQ = 9000, ACK = 1301(클라이언트 SYN이 1을 소비했으므로 1301을 기대). ③ 클라이언트 ACK: SEQ = 1301, ACK = 9001(서버 SYN도 1을 소비). SYN과 FIN은 데이터가 없어도 순서 번호 1을 소비하고, 순수 ACK는 번호를 소비하지 않는다.",
+k:"SYN: SEQ=x / SYN+ACK: SEQ=y, ACK=x+1 / ACK: SEQ=x+1, ACK=y+1",
+r:"강의 T 17~20·45~51쪽"},
+
+{q:"클라이언트 ISN 5000, 서버 ISN 6000으로 데이터 없는 연결 수립을 마쳤다. 이후 클라이언트가 <b>300바이트</b>를 처음 보냈고 서버가 순서대로 정상 수신했다. 첫 데이터 세그먼트의 SEQ와 서버가 보낼 ACK 번호는?",
+o:[["SEQ 5000, ACK 5300","SYN이 5000을 썼으므로 첫 데이터는 5001부터다. ACK도 5301이어야 한다."],
+["SEQ 5001, ACK 5002","세그먼트마다 1씩 늘어나는 것이 아니라 받은 바이트 수만큼 늘어난다."],
+["SEQ 5001, ACK 5301","정답. 5001~5300을 받았으므로 다음 기대 바이트는 5301이다."],
+["SEQ 5001, ACK 5300","ACK는 ‘마지막으로 받은 바이트’가 아니라 ‘다음에 받을 바이트’ 번호다."],
+["SEQ 6001, ACK 5301","클라이언트가 보내는 데이터의 SEQ는 클라이언트 번호 공간(5001~)을 쓴다."]],
+a:2,
+e:"연결 수립 후 클라이언트의 첫 데이터 바이트 번호는 ISN+1 = 5001이다. 300바이트는 5001~5300을 차지하고(마지막 = 시작 + 길이 − 1), 서버의 ACK는 다음에 기대하는 바이트 = 시작 + 길이 = 5301이다. 핸드셰이크의 ‘+1’ 규칙을 데이터 세그먼트에 기계적으로 적용하면 틀린다.",
+k:"데이터 SEQ = s, 길이 L → 마지막 바이트 s+L−1, ACK = s+L. SYN·FIN은 +1, 순수 ACK는 +0",
+r:"강의 T 16~17·27~28쪽"},
+
+{q:"TCP 연결 수립에 대한 설명으로 <u>옳지 않은</u> 것은?",
+o:[["두 번째 세그먼트에서 ACK 플래그가 1이므로 확인 응답 번호 필드의 값도 1이다.","정답(틀린 진술). ACK 플래그(1비트)는 ‘확인 응답 번호가 유효함’을 뜻하고, 번호(32비트)는 클라이언트 ISN+1이다."],
+["두 번째 세그먼트는 클라이언트 요청에 대한 확인(ACK)과 서버 자신의 연결 요청(SYN)을 함께 담는다.","옳은 설명."],
+["세 번째 ACK는 서버가 보낸 SYN에 대한 확인 응답이다.","옳은 설명. 이것이 없으면 서버의 연결 요청이 확인되지 않는다."],
+["SYN은 데이터가 없어도 순서 번호 공간에서 1을 사용한다.","옳은 설명. FIN도 마찬가지다."],
+["Wireshark에서 SYN의 상대(relative) SEQ가 0으로 보여도 실제 초기 순서 번호가 0이라는 뜻은 아니다.","옳은 설명. 분석 도구가 ISN을 0으로 놓고 표시한 값이다."]],
+a:0,
+e:"ACK ‘플래그’와 ACK ‘번호’는 다른 필드다. 서버의 SYN+ACK에서 ACK 플래그는 1이지만 확인 응답 번호는 클라이언트 ISN에 1을 더한 값이다. 강의 덤프(T 49·51쪽)는 상대 번호라서 0, 1처럼 보일 뿐, 실제 절대 번호는 다를 수 있다. 세 번째 ACK가 있어야 서버의 SYN까지 확인되어 양방향 연결이 성립한다.",
+k:"ACK 플래그 1비트(유효 표시) ≠ 확인 응답 번호 32비트(다음 기대 바이트)",
+r:"강의 T 15·17·19~20·45~51쪽"}
+]);
+</script>
+
+<script>
+add("gbn",[
+{q:"강의 자료의 GBN-ARQ에서 송신 측이 프레임 0~5를 연속 전송했는데 <b>프레임 3만 손상</b>되었다. 이후 동작으로 옳은 것은?",
+o:[["수신 측은 4·5를 버퍼에 보관하고, 송신 측은 프레임 3만 재전송한다.","SR(선택적 재전송)의 동작이다. GBN 수신자는 순서가 어긋난 프레임을 보관하지 않는다."],
+["ACK 3은 ‘프레임 3까지 받았다’는 뜻이므로 송신 측은 4·5만 재전송한다.","강의의 ACK 3은 ‘0~2를 받았고 3을 기대한다’는 누적 확인이다."],
+["송신 측은 이미 확인된 0~2까지 포함해 0~5 전부를 다시 보낸다.","확인된 0~2는 다시 보내지 않는다. 오류 지점부터만 되돌아간다."],
+["수신 측은 ACK 3과 NAK 3을 보내고 뒤에 도착한 4·5를 폐기하며, 송신 측은 3·4·5를 재전송한다.","정답. 오류 지점(3)부터 이미 보낸 미확인 프레임(5)까지 연속 재전송한다."],
+["손상은 NAK로 알릴 수 없으므로 반드시 타이머 만료를 기다렸다가 프레임 3 하나만 재전송한다.","손상 프레임은 수신 측이 오류를 검출해 NAK로 알릴 수 있다. 재전송 범위도 3 하나가 아니다."]],
+a:3,
+e:"GBN(Go-Back-N)은 슬라이딩 윈도우 범위 안에서 ACK를 기다리지 않고 여러 프레임을 연속 전송한다. 강의 표기에서 ACK n은 ‘n−1까지 순서대로 받았고 n을 기대한다’는 누적 확인이다. 프레임 3이 손상되면 0~2에 대해 ACK 3, 오류에 대해 NAK 3을 보내고, 순서가 맞지 않는 4·5는 정상이어도 버린다. 송신 측은 3으로 ‘되돌아가(Go-Back)’ 3·4·5를 다시 보낸다.",
+k:"서술형 필수어: 슬라이딩 윈도우 · 연속 전송 · 누적 ACK · 순서 밖 프레임 폐기 · 오류 지점부터 재전송",
+r:"강의 D 17쪽"},
+
+{q:"GBN-ARQ에서 프레임 0~4를 보냈는데 <b>프레임 2가 분실</b>되었고 3·4는 정상 도착했다. 강의 절차에 따른 동작으로 옳은 것은?",
+o:[["수신 측은 3·4를 보관했다가 2가 오면 재정렬하고, 송신 측은 2만 재전송한다.","SR 방식의 설명이다."],
+["수신 측은 3이 도착했을 때 2의 누락을 알고 NAK 2를 보내며 3·4를 폐기하고, 송신 측은 2·3·4를 재전송한다.","정답. 순서 밖 프레임을 버리고 누락 지점부터 다시 받는다."],
+["프레임 자체가 사라졌으므로 수신 측은 아무것도 알 수 없어 ACK 5를 보낸다.","3이 먼저 도착하면 2의 누락을 알 수 있다. ACK 5는 0~4를 모두 받았다는 뜻이라 틀리다."],
+["송신 측은 NAK 2를 받으면 프레임 0부터 4까지 모두 재전송한다.","0·1은 이미 정상 수신되었다. 2부터 재전송한다."],
+["ACK 2는 ‘프레임 2를 정상 수신했다’는 뜻이므로 송신 측은 3부터 보낸다.","강의의 GBN ACK 2는 ‘0·1을 받았고 2를 기대한다’는 뜻이다."]],
+a:1,
+e:"수신 측은 0·1 다음에 2를 기대하는데 3이 오면 2의 누락을 알아차린다. 강의 절차에서는 NAK 2를 반환하고 3·4를 폐기한다. 송신 측은 2부터 이미 보낸 미확인 프레임 4까지, 즉 2·3·4를 연속 재전송한다. 후속 프레임마저 오지 않아 누락을 알릴 수 없다면 송신 측 타이머 만료가 재전송을 일으킨다.",
+k:"손상 → 수신 측이 NAK로 통지 가능 / 분실 → 후속 프레임 도착으로 감지하거나 타이머 만료로 복구",
+r:"강의 D 18쪽"},
+
+{q:"GBN-ARQ에 대한 설명으로 <u>옳지 않은</u> 것은?",
+o:[["슬라이딩 윈도우 범위 안에서는 ACK를 기다리지 않고 여러 프레임을 연속 전송한다.","옳은 설명."],
+["송신 측은 확인받지 못한 프레임의 복사본을 보관해 두어야 한다.","옳은 설명. 재전송에 필요하다."],
+["정지-대기 ARQ보다 회선 이용률이 높지만, 오류 뒤에 정상 도착한 프레임까지 다시 보내는 낭비가 있다.","옳은 설명. SR과 비교할 때의 단점이다."],
+["후속 프레임이 전혀 도착하지 않아 누락을 알릴 수 없을 때는 송신 측 타이머 만료가 재전송을 일으킨다.","옳은 설명."],
+["수신 측은 순서가 어긋난 프레임을 버퍼에 보관했다가 누락 프레임이 오면 재정렬하므로 큰 수신 버퍼가 필요하다.","정답(틀린 진술). 보관·재정렬은 SR의 특징이다. GBN 수신자는 순서 밖 프레임을 버린다."]],
+a:4,
+e:"GBN과 SR의 차이는 재전송 범위뿐 아니라 ‘수신자가 정상 후속 프레임을 보관하는가’에 있다. GBN은 버리므로 수신자가 단순하지만 재전송량이 많고, SR은 문제 프레임만 다시 보내는 대신 버퍼·개별 확인·재정렬 부담이 생긴다. 오류가 잦거나 전파 지연이 긴 링크일수록 GBN의 낭비가 커진다.",
+k:"정지-대기: 1개씩 / GBN: 오류 지점부터 연속 재전송·후속 폐기 / SR: 문제 프레임만 재전송·후속 보관",
+r:"강의 D 14~20쪽"},
+
+{q:"강의 자료의 표기 관례에 따른 ACK 번호의 해석으로 옳은 것만을 &lt;보기&gt;에서 고른 것은?<div class='box'>ㄱ. 정지-대기 ARQ의 ACK 1: 프레임 1을 정상 수신했으니 다음 프레임(0)을 보내라.<br>ㄴ. GBN의 ACK 3: 프레임 0~3을 모두 정상 수신했다.<br>ㄷ. SR의 ACK 3: 프레임 3을 개별적으로 정상 수신했다.<br>ㄹ. TCP의 ACK 5301: 바이트 5300까지 연속 수신했고 5301번 바이트를 기대한다.</div>",
+o:[["ㄱ, ㄴ","ㄴ이 틀렸고 ㄷ·ㄹ이 빠졌다."],
+["ㄴ, ㄷ","ㄴ이 틀렸다."],
+["ㄱ, ㄷ, ㄹ","정답. ㄴ만 틀렸다(GBN ACK 3 = 0~2 수신, 3 기대)."],
+["ㄴ, ㄷ, ㄹ","ㄴ이 틀렸고 ㄱ이 빠졌다."],
+["ㄱ, ㄴ, ㄷ, ㄹ","ㄴ은 틀린 해석이다."]],
+a:2,
+e:"같은 ‘ACK 3’이라도 프로토콜마다 의미가 다르다. 강의 자료에서 정지-대기와 SR은 ‘실제로 받은 프레임 번호’를, GBN은 ‘다음에 기대하는 프레임 번호’를 확인한다. TCP도 다음 기대 번호를 쓰지만 단위가 프레임이 아닌 바이트다. 추적·계산 답안의 첫 줄에 ACK의 의미를 먼저 적어 두면 실수가 줄어든다.",
+k:"GBN ACK n = n−1까지 받음, n 기대(누적) / TCP ACK = 다음 기대 ‘바이트’ 번호",
+r:"강의 D 14·17·20쪽 · T 17쪽"}
+]);
+</script>
+
+<script>
+add("node",[
+{q:"무선 LAN에서 A와 C는 서로의 신호를 감지할 수 없지만 둘 다 B와는 통신할 수 있다. A가 B로 전송하는 중에 C가 매체를 비어 있다고 판단해 B로 전송을 시작했고, B에서 충돌이 났다. 이 현상과 강의에서 제시한 대표적 완화 수단은?",
+o:[["숨겨진 노드 문제 / RTS·CTS 교환(B의 CTS를 들은 C가 예약 시간 동안 대기)","정답. 수신자 B가 보내는 CTS는 C에게도 들리므로 C가 전송을 미룬다."],
+["노출된 노드 문제 / RTS·CTS 교환","노출된 노드는 ‘들려서 불필요하게 멈추는’ 문제다. 이 상황은 ‘안 들려서 보내 버린’ 경우다."],
+["숨겨진 노드 문제 / 반송파 감지를 더 자주 하면 완전히 해결된다","C는 A의 신호를 아예 들을 수 없으므로 아무리 자주 감지해도 유휴로 판단한다."],
+["노출된 노드 문제 / 이진지수 백오프만으로 완전히 제거된다","현상 이름이 틀렸고, 백오프는 재충돌 확률을 낮출 뿐 감지 실패 자체를 해결하지 못한다."],
+["다중경로 간섭 / OFDM","반사파에 의한 심볼 간 간섭과는 다른 문제다."]],
+a:0,
+e:"숨겨진 노드 문제는 송신자끼리(A와 C) 서로를 감지하지 못해, 반송파 감지만으로는 공통 수신자 B에서의 충돌을 막지 못하는 현상이다. 반송파 감지는 ‘내 위치에서 들리는 신호’만 판단하기 때문이다. RTS/CTS를 쓰면 A의 RTS에 B가 CTS로 응답하고, CTS를 들은 C는 NAV로 예약된 기간 동안 전송을 미뤄 충돌 가능성을 줄인다.",
+k:"숨겨진 노드 = 감지 부족 → 보내면 안 되는데 보냄 → 공통 수신자에서 충돌",
+r:"강의 M 35쪽"},
+
+{q:"B가 A로 전송하는 중이다. C는 B의 신호를 들을 수 있어서 D로 보내려던 전송을 미뤘다. 그런데 C→D 전송은 A의 수신을 방해하지 않는 위치 관계였다. 이에 대한 설명으로 옳은 것은?",
+o:[["숨겨진 노드 문제이며, A에서 충돌이 발생한다.","충돌이 아니라 불필요한 대기가 생긴 상황이다."],
+["노출된 노드 문제이며, C가 B의 신호를 듣지 못해서 생긴다.","반대다. C가 B의 신호를 ‘듣기 때문에’ 생긴다."],
+["C의 대기는 언제나 옳은 판단이므로 성능 손실은 없다.","동시에 가능했던 전송 기회를 잃었으므로 처리율이 떨어진다."],
+["노출된 노드 문제이며, 실제로 가능한 동시 전송을 불필요하게 포기해 공간 재사용과 처리율이 떨어진다.","정답."],
+["노출된 노드 문제는 유선 이더넷의 CSMA/CD에서만 나타난다.","무선 LAN에서 신호 도달 범위 때문에 생기는 대표 문제다."]],
+a:3,
+e:"노출된 노드 문제는 송신자 C가 다른 전송(B→A)을 감지했다는 이유만으로, 실제로는 간섭 없이 가능한 자신의 전송(C→D)까지 멈추는 현상이다. 결과는 충돌이 아니라 불필요한 대기, 즉 공간 재사용 기회의 손실이다. 두 문제의 원인은 같다(반송파 감지가 송신자 위치 기준이라 수신자 위치의 상황을 반영하지 못함). 하지만 숨겨진 노드는 ‘보내면 안 될 때 보내는’ 문제, 노출된 노드는 ‘보내도 될 때 멈추는’ 문제로 결과가 반대다.",
+k:"숨김: 감지 실패 → 충돌 / 노출: 과잉 감지 → 불필요한 대기. 서술형에서 둘 다 ‘충돌 문제’라고 쓰면 감점",
+r:"강의 M 36쪽"},
+
+{q:"무선 LAN의 CSMA/CA에 대한 설명으로 옳은 것은?",
+o:[["전송 중에 충돌을 감지하면 즉시 중단하고 32비트 재밍 신호를 보낸다.","유선 이더넷 CSMA/CD의 동작이다."],
+["프레임 간격의 우선순위는 DIFS &lt; PIFS &lt; SIFS이므로 DIFS를 쓰는 전송이 가장 먼저 매체를 얻는다.","반대다. SIFS &lt; PIFS &lt; DIFS로, 간격이 가장 짧은 SIFS(CTS·ACK 등)가 우선한다."],
+["RTS/CTS를 쓰면 모든 충돌과 노출된 노드 문제가 완벽하게 사라진다.","충돌 가능성을 줄일 뿐이다. RTS·CTS 자체도 충돌할 수 있다."],
+["DCF는 AP가 각 단말을 차례로 폴링하는 중앙집중 방식이다.","폴링은 PCF다. DCF는 각 노드가 분산적으로 경쟁·백오프한다."],
+["RTS → CTS → DATA → ACK 순으로 교환하고, 주변 노드는 기간 정보로 NAV를 설정해 예약된 시간 동안 대기한다.","정답. NAV는 실제 신호 감지와 별개인 ‘가상 반송파 감지’다."]],
+a:4,
+e:"CSMA/CA는 충돌을 ‘검출’하기 어려운 무선 환경에서 충돌을 ‘회피’하려는 방식이다. 송신자는 DIFS 대기·백오프 뒤 RTS를 보내고, 수신자는 SIFS 뒤 CTS, 송신자는 SIFS 뒤 DATA, 수신자는 SIFS 뒤 ACK를 보낸다. 주변 노드는 프레임의 기간(Duration) 정보로 NAV를 설정해 그동안 매체 사용을 미룬다. 백오프 카운터는 매체가 비어 있는 슬롯에서만 줄고, 바쁘면 멈췄다가 이어서 줄어든다.",
+k:"SIFS &lt; PIFS &lt; DIFS · DCF = 분산 경쟁, PCF = AP 폴링 · CD = 검출·재밍(유선), CA = 회피·ACK(무선)",
+r:"강의 M 35~40쪽"}
+]);
+</script>
+
+<script>
+add("mac",[
+{q:"MAC 주소에 대한 설명으로 옳은 것은?",
+o:[["네트워크 계층에서 사용하는 32비트 논리 주소이다.","IPv4 주소의 설명이다."],
+["데이터링크 계층에서 같은 링크의 인터페이스를 식별하는 48비트(6바이트) 물리 주소로, 보통 16진수 12자리로 쓴다.","정답."],
+["128비트이며 16비트씩 8개 그룹을 콜론으로 구분해 쓴다.","IPv6 주소의 설명이다."],
+["16비트 값으로 호스트 안의 응용 프로세스를 구별한다.","포트 번호의 설명이다."],
+["라우터를 여러 번 거쳐도 프레임의 목적지 MAC은 최종 목적지 호스트의 MAC으로 유지된다.","MAC 주소는 홉(링크)마다 바뀐다. 끝까지 유지되는 것은 IP 주소다."]],
+a:1,
+e:"MAC 주소는 이더넷 인터페이스(NIC)를 식별하고 같은 링크에서 프레임을 전달할 때 쓰는 데이터링크 계층의 물리 주소다. 길이는 48비트(6바이트)이며, 16진수 한 자리가 4비트이므로 12자리로 표기한다(예: 00:1A:2B:3C:4D:5E). IP 주소(논리 주소)는 네트워크 사이의 전달, 포트는 프로세스 구별에 쓰이므로 서로의 역할을 대체하지 않는다.",
+k:"MAC 48비트·L2·링크(홉마다 변경) / IPv4 32비트·L3·종단(유지) / 포트 16비트·L4·프로세스",
+r:"강의 M 15·17~18쪽 · N 11쪽"},
+
+{q:"MAC 주소의 구조에 대한 설명으로 <u>옳지 않은</u> 것은?",
+o:[["16진수 한 자리가 8비트를 나타내므로 MAC 주소는 16진수 6자리로 표기한다.","정답(틀린 진술). 16진수 한 자리는 4비트이므로 48 ÷ 4 = 12자리(2자리씩 6묶음)다."],
+["앞부분 OUI는 제조업체를 식별하고, 나머지는 제조업체가 할당하는 영역(OUA)이다.","옳은 설명."],
+["I/G 비트가 0이면 개별(유니캐스트) 주소, 1이면 그룹(멀티캐스트) 주소다.","옳은 설명."],
+["U/L 비트가 0이면 범용(전역) 관리 주소, 1이면 지역 관리 주소다.","옳은 설명. 그래서 ‘MAC은 절대 바꿀 수 없다’는 단정은 피한다."],
+["브로드캐스트 MAC 주소는 48비트가 모두 1인 FF:FF:FF:FF:FF:FF이다.","옳은 설명."]],
+a:0,
+e:"48비트 = 6바이트 = 16진수 12자리다. 자료는 제조업체 식별 영역 OUI와 업체 할당 영역 OUA, 개별/그룹을 나타내는 I/G 비트, 범용/지역 관리를 나타내는 U/L 비트를 설명한다. U/L 비트가 있다는 것은 지역적으로 관리(지정)되는 주소도 있다는 뜻이므로, 모든 MAC이 어떤 경우에도 바뀌지 않는다고 단정하지 않는다.",
+k:"48비트 = 6바이트 = 16진수 12자리 · OUI(제조사) + OUA · I/G(0 개별 / 1 그룹) · U/L(0 범용 / 1 지역) · 브로드캐스트 FF×6",
+r:"강의 M 17~18쪽"},
+
+{q:"NAT가 없는 환경에서 호스트 A가 라우터 R을 거쳐 다른 네트워크의 호스트 B로 IP 패킷을 보낸다. 주소의 변화로 옳은 것은?",
+o:[["MAC 주소는 A와 B의 것으로 유지되고, IP 주소가 홉마다 바뀐다.","반대로 말했다."],
+["A가 보내는 첫 프레임의 목적지 MAC은 최종 목적지 B의 MAC이다.","첫 링크의 프레임은 같은 링크에 있는 라우터 R(게이트웨이)의 MAC으로 보낸다."],
+["R은 IP 수신지를 자신의 주소로 바꿨다가, B로 보낼 때 다시 B의 주소로 바꾼다.","일반 라우팅에서는 IP 출발지·목적지를 바꾸지 않는다."],
+["IP 출발지·목적지(A, B)는 유지되고, 링크 헤더의 MAC 주소는 홉마다 바뀌며, R을 지날 때 TTL이 1 줄어든다.","정답."],
+["IP 주소와 MAC 주소 모두 처음부터 끝까지 변하지 않는다.","MAC 주소는 링크마다 새로 정해진다."]],
+a:3,
+e:"IP는 종단(end-to-end) 주소, MAC은 현재 링크(hop)의 주소다. A→R 링크의 프레임은 ‘A의 MAC → R 입력 인터페이스 MAC’, R→B 링크의 프레임은 ‘R 출력 인터페이스 MAC → B의 MAC’이다. 그동안 IP 헤더의 출발지 A·목적지 B는 유지되고, R은 TTL을 줄이고 헤더 검사합을 갱신한다.",
+k:"IP = 종단 유지 / MAC = 홉마다 교체 / TTL = 라우터마다 −1",
+r:"강의 N 50·53·56·80쪽"},
+
+{q:"호스트 A(192.168.1.70/26, 기본 게이트웨이 192.168.1.65)가 호스트 B(192.168.1.130/26)로 처음 패킷을 보낸다. A의 ARP 캐시는 비어 있다. 옳은 것은?",
+o:[["앞 세 옥텟(192.168.1)이 같으므로 같은 네트워크이고, A는 B의 MAC을 ARP로 직접 구한다.","/26에서는 A가 .64/26, B가 .128/26으로 서로 다른 서브넷이다."],
+["서로 다른 서브넷이므로 IP 패킷의 수신지 주소를 게이트웨이 192.168.1.65로 바꿔 보낸다.","IP 수신지는 B(.130) 그대로다. 바뀌는 것은 프레임의 목적지 MAC이다."],
+["서로 다른 서브넷이므로 A는 게이트웨이 .65의 MAC을 ARP로 구해 프레임 목적지로 쓰고, IP 수신지는 192.168.1.130으로 둔다.","정답."],
+["A는 B의 MAC 주소를 DNS 서버에 물어 알아낸다.","DNS는 이름→IP 변환이다. IP→MAC은 ARP의 역할이다."],
+["A의 ARP 요청은 라우터를 넘어 B가 있는 서브넷까지 브로드캐스트된다.","ARP 브로드캐스트는 로컬 링크 안에서만 퍼진다."]],
+a:2,
+e:"/26의 블록 크기는 64다. A(.70)는 .64~.127 블록(네트워크 192.168.1.64), B(.130)는 .128~.191 블록(네트워크 192.168.1.128)이므로 서로 다른 서브넷이다. 다른 네트워크로 갈 때 첫 프레임은 같은 링크의 다음 홉인 게이트웨이(.65)로 가야 하므로, A는 .65에 대해 ARP를 수행하고 그 MAC으로 프레임을 만든다. IP 패킷의 수신지는 끝까지 B다.",
+k:"같은 네트워크 판정은 ‘주소 겉모양’이 아니라 IP AND 마스크 결과로. 원격 목적지의 ARP 대상 = 게이트웨이",
+r:"강의 N 36~39·53·74~80쪽"}
+]);
+</script>
+
+<script>
+add("aclass",[
+{q:"클래스 기반 IPv4에서 <b>A 클래스</b>의 네트워크 ID 범위와 할당 가능한 호스트에 대한 설명으로 옳은 것은? (강의 기준)",
+o:[["첫 비트 0, 네트워크 ID 0~127을 모두 일반 할당, 네트워크당 호스트 2^24 = 16,777,216개","0과 127은 특수 용도라 일반 범위는 1~126이고, 호스트 수에서 2를 빼야 한다."],
+["첫 비트 0, 일반 네트워크 ID 1~126, 기본 마스크 255.0.0.0(/8), 네트워크당 호스트 2^24 − 2 = 16,777,214개","정답."],
+["첫 2비트 10, 네트워크 ID 128~191, 네트워크당 호스트 65,534개","B 클래스의 설명이다."],
+["일반 네트워크 ID 1~126, 기본 마스크 /8, 한 네트워크에 할당 가능한 호스트는 126개","126은 A 클래스의 ‘네트워크 수’다. 네트워크당 호스트 수와 바꿔 썼다."],
+["일반 네트워크 ID 1~126, 기본 마스크 255.255.255.0, 네트워크당 호스트 254개","마스크·호스트 수는 C 클래스의 값이다."]],
+a:1,
+e:"A 클래스는 첫 비트가 0이므로 첫 옥텟의 형식상 범위는 0~127이다. 그중 0(특수)과 127(루프백)을 제외해 일반 네트워크 ID는 1~126이다. 첫 8비트가 네트워크, 나머지 24비트가 호스트이므로 기본 마스크는 255.0.0.0(/8)이고, 네트워크당 호스트는 2^24에서 네트워크 주소(호스트 비트 전부 0)와 브로드캐스트 주소(전부 1)를 뺀 16,777,214개다.",
+k:"A: 0 / 1~126 / /8 / 호스트 24비트 / 2^24 − 2 = 16,777,214 · 네트워크 수 2^7 − 2 = 126",
+r:"강의 N 25~27쪽"},
+
+{q:"A 클래스와 특수 주소에 대한 설명으로 <u>옳지 않은</u> 것은?",
+o:[["127.0.0.1은 자기 호스트의 TCP/IP 동작을 점검하는 루프백 주소다.","옳은 설명. 그래서 127은 일반 네트워크 ID에서 제외된다."],
+["A 클래스의 일반 네트워크 수는 2^7 − 2 = 126개이다.","옳은 설명. 식별 비트 0을 뺀 7비트에서 0과 127을 제외한다."],
+["호스트 비트가 모두 0이면 네트워크 주소, 모두 1이면 브로드캐스트 주소라서 호스트에 할당하지 않는다.","옳은 설명. 이것이 ‘−2’의 이유다."],
+["10.0.0.0/8은 A 클래스 범위에 있는 사설 주소 대역이다.","옳은 설명. 사설 대역은 10/8, 172.16/12, 192.168/16이다."],
+["10.255.255.255는 첫 옥텟이 10이므로 일반 호스트에 할당할 수 있다.","정답(틀린 진술). /8에서 호스트 24비트가 모두 1이므로 10.0.0.0 네트워크의 브로드캐스트 주소다."]],
+a:4,
+e:"할당 가능 여부는 첫 옥텟이 아니라 마스크로 나눈 호스트 비트 전체를 보고 판단한다. 기본 /8에서 10.255.255.255는 호스트 부분(255.255.255)이 모두 1이라 브로드캐스트, 10.0.0.0은 모두 0이라 네트워크 주소다. 예를 들어 10.20.30.40의 기본 네트워크 주소는 10.0.0.0, 브로드캐스트는 10.255.255.255이고 사용 가능 범위는 10.0.0.1~10.255.255.254다. ‘마지막 숫자가 0이나 255면 무조건 불가’도 틀린 일반화이므로 항상 마스크 기준으로 본다.",
+k:"네트워크 주소 = 호스트 비트 전부 0 / 브로드캐스트 = 전부 1 → 일반 호스트 수 = 2^h − 2",
+r:"강의 N 26·29~33쪽"}
+]);
+</script>
+
+<script>
+add("iphdr",[
+{q:"IPv4 헤더의 <b>식별(Identification)</b> 필드에 대한 설명으로 옳은 것은?",
+o:[["TCP 순서 번호처럼 응용 데이터의 바이트 순서를 나타낸다.","식별자는 바이트 순서를 보장하는 필드가 아니다."],
+["각 단편이 원본 데이터그램의 어느 위치인지를 8바이트 단위로 나타낸다.","단편 오프셋(13비트)의 설명이다."],
+["단편마다 1씩 증가하는 조각 순번이다.","같은 원본에서 나온 단편들은 모두 ‘같은’ 식별 값을 가진다."],
+["16비트 필드로, 하나의 원본 데이터그램에서 나뉜 단편들이 같은 원본에 속함을 식별한다.","정답. 수신 측은 식별 값·플래그·오프셋을 함께 써서 재조립한다."],
+["송신 호스트를 전 세계에서 유일하게 식별하는 번호다.","송신 호스트 식별은 출발지 IP 주소의 역할이다."]],
+a:3,
+e:"큰 데이터그램이 단편화되면 모든 조각이 같은 식별 값을 가진다. 수신 측은 식별 값으로 ‘같은 원본의 조각’을 모으고, 오프셋으로 위치를, 플래그(MF: 뒤에 조각이 더 있음 / DF: 단편화 금지)로 마지막 조각인지를 판단해 재조립한다. 서술형에서는 원본 식별(ID)·위치(오프셋)·상태(플래그)의 역할을 섞지 않는다.",
+k:"식별 16비트 = ‘어느 원본의 조각인가’ / 오프셋 13비트 = ‘어느 위치인가’ / 플래그 3비트 = ‘더 있는가·나눠도 되는가’",
+r:"강의 N 47쪽"},
+
+{q:"초기 TTL이 <b>2</b>인 IPv4 패킷이 A → R1 → R2 → R3 → B 경로로 전달된다. 강의 모형에 따른 결과로 옳은 것은?",
+o:[["R1에서 TTL이 0이 되어 R1이 폐기한다.","R1을 지나면 2 → 1이다. 아직 0이 아니다."],
+["R3에서 TTL이 0이 되어 R3가 폐기한다.","R2에서 이미 0이 된다."],
+["R1에서 1, R2에서 0이 되어 R2가 패킷을 폐기하고 ICMP 시간 초과로 송신 측에 알릴 수 있다.","정답."],
+["TTL은 초 단위로 줄어들므로 경로의 라우터 수와 관계없이 B에 도착한다.","강의 모형에서 TTL은 라우터를 지날 때마다 1씩 감소하는 홉 제한이다."],
+["TTL이 0이 되면 라우터가 TTL을 기본값으로 다시 채워 전달한다.","0이 되면 폐기한다. 다시 채우면 무한 순환을 막을 수 없다."]],
+a:2,
+e:"TTL(라이프타임)은 8비트 필드로 패킷의 생존 범위를 제한한다. 라우터가 중계할 때마다 1씩 줄고 0이 되면 폐기하며, 보통 ICMP 시간 초과(Time Exceeded) 메시지로 송신 측에 알린다. 목적은 경로 오류나 라우팅 루프 때문에 목적지에 도달하지 못한 패킷이 네트워크를 무한히 돌며 트래픽을 늘리는 것을 막는 것이다. TTL이 바뀌면 헤더 검사합도 다시 계산한다.",
+k:"TTL 8비트: 홉마다 −1 → 0이면 폐기 + ICMP 시간 초과 → 무한 순환(루프) 방지",
+r:"강의 N 48·57·87쪽"},
+
+{q:"IPv4 헤더의 <b>프로토콜(Protocol)</b> 필드에 대한 설명으로 옳은 것은?",
+o:[["8비트 필드로 IP 데이터를 넘겨줄 상위 프로토콜을 식별하며, 표준 값은 ICMP=1, TCP=6, UDP=17이다.","정답."],
+["16비트 필드로 응용 서비스를 식별하며, HTTP는 80이다.","응용 서비스 구별은 TCP/UDP 포트 번호(16비트)의 역할이다."],
+["표준 값은 TCP=3, UDP=4이다.","강의 N 48쪽 표의 오기다. N 67쪽과 IANA 표준은 TCP=6, UDP=17이다."],
+["IPv4인지 IPv6인지를 구분하는 필드다.","버전(Version) 필드의 역할이다."],
+["표준 값은 TCP=17, UDP=6이다.","TCP와 UDP 값을 서로 바꿨다."]],
+a:0,
+e:"Protocol 필드는 수신 호스트의 IP가 데이터 부분을 어느 상위 모듈(TCP·UDP·ICMP 등)에 넘길지 알려 준다. 표준 값은 ICMP 1, IGMP 2, TCP 6, UDP 17, OSPF 89다. 그다음 TCP/UDP 안에서 포트 번호가 응용을 구별하므로, ‘Protocol = 6’과 ‘목적지 포트 = 80’은 계층도 길이도 다른 정보다. 강의 자료 N 48쪽(TCP=3·UDP=4)과 N 67쪽(TCP=6·UDP=17)이 서로 다르므로 표준값으로 기억한다.",
+k:"Protocol 8비트: 상위 프로토콜 선택(ICMP 1·IGMP 2·TCP 6·UDP 17·OSPF 89) ≠ 포트 16비트: 응용 선택",
+r:"강의 N 48·67쪽 · IANA 표준값"},
+
+{q:"IPv4 헤더의 HLEN 값이 <b>7</b>, 전체 길이(Total Length)가 <b>1028</b>이다. 헤더 길이와 IP 데이터 길이는?",
+o:[["헤더 7바이트, 데이터 1021바이트","HLEN은 바이트가 아니라 4바이트 단위 값이다."],
+["헤더 28바이트, 데이터 1028바이트","전체 길이에는 헤더가 포함되므로 헤더를 빼야 한다."],
+["헤더 20바이트, 데이터 1008바이트","20바이트는 HLEN = 5(옵션 없음)일 때다."],
+["헤더 56바이트, 데이터 972바이트","8바이트 단위로 잘못 곱했다(8바이트 단위는 단편 오프셋이다)."],
+["헤더 28바이트, 데이터 1000바이트","정답. 7 × 4 = 28, 1028 − 28 = 1000."]],
+a:4,
+e:"HLEN은 4바이트 단위 값이므로 헤더 길이는 7 × 4 = 28바이트(옵션 8바이트 포함)다. Total Length는 헤더를 포함한 데이터그램 전체 길이이므로 IP 데이터 = 1028 − 28 = 1000바이트다. 이 1000바이트에는 TCP/UDP 헤더가 포함될 수 있으므로 곧바로 응용 데이터 길이라고 단정하지 않는다.",
+k:"IPv4 헤더 = HLEN × 4 (20~60바이트) · Total Length(16비트, 최대 65,535)는 헤더 포함 · 검사합은 헤더만 검사",
+r:"강의 N 44·47쪽"}
+]);
+</script>
+
+<script>
+add("cc",[
+{q:"TCP의 느린 출발(slow start)과 혼잡 회피(congestion avoidance)에 대한 설명으로 옳은 것은?",
+o:[["느린 출발은 이름처럼 RTT마다 1씩 선형 증가하고, 혼잡 회피는 RTT마다 두 배로 증가한다.","반대로 말했다. ‘느린’은 작은 값에서 시작한다는 뜻이지 느리게 증가한다는 뜻이 아니다."],
+["느린 출발은 작은 cwnd에서 시작해 RTT마다 지수적으로(1→2→4→8) 늘리고, 임계치 이후 혼잡 회피는 RTT마다 1 MSS씩 선형 증가한다.","정답."],
+["혼잡 회피 단계에서도 cwnd를 계속 두 배씩 늘린다.","혼잡 회피는 용량을 조심스럽게 탐색하는 선형 증가 단계다."],
+["느린 출발은 수신 측 버퍼가 넘치지 않도록 하는 흐름제어 알고리즘이다.","수신 버퍼 보호는 흐름제어(수신 윈도우)다. 느린 출발은 네트워크를 보호하는 혼잡제어다."],
+["cwnd가 임계치에 도달하면 cwnd를 1로 줄이고 느린 출발을 다시 시작한다.","임계치에 도달하면 혼잡 회피로 ‘전환’한다. cwnd를 1로 줄이는 것은 타임아웃 같은 혼잡 감지 때다."]],
+a:1,
+e:"혼잡제어의 목적은 네트워크로 들어가는 총 트래픽이 처리 능력을 넘지 않게 하는 것이다. 느린 출발은 작은 혼잡 윈도우(cwnd)에서 시작해 ACK를 받을 때마다 늘려, RTT 단위로 보면 두 배씩 증가하며 수용 능력을 빠르게 탐색한다. cwnd가 임계치(ssthresh)에 이르면 혼잡 회피로 전환해 RTT마다 1 MSS씩 선형으로 늘린다. 혼잡이 감지되면 증가를 멈추고 줄인다.",
+k:"느린 출발 = 작게 시작 + 지수 증가 / 혼잡 회피 = 임계치 이후 선형 증가(+1) / 흐름제어(rwnd)와 혼잡제어(cwnd)를 구별",
+r:"강의 T 34~36쪽"},
+
+{q:"초기 cwnd = 1 MSS, 임계치 = 8 MSS이다. 임계치 전에는 RTT마다 2배, cwnd가 임계치에 도달한 다음 RTT부터는 1 MSS씩 증가하며 손실은 없다. 시작값을 포함해 cwnd 변화를 7개 쓰면?",
+o:[["1, 2, 4, 8, 16, 32, 64","임계치 8 이후에도 지수 증가를 계속했다."],
+["1, 2, 3, 4, 5, 6, 7","느린 출발 구간을 선형 증가로 계산했다."],
+["1, 2, 4, 8, 16, 17, 18","임계치를 무시하고 한 번 더 두 배로 늘렸다."],
+["1, 2, 4, 8, 9, 10, 11","정답. 8에서 혼잡 회피로 전환한다."],
+["1, 2, 4, 8, 4, 5, 6","손실이 없으므로 cwnd를 줄일 이유가 없다."]],
+a:3,
+e:"느린 출발 구간은 1 → 2 → 4 → 8로 지수 증가한다(3번 갱신). 8에서 임계치에 도달했으므로 이후는 혼잡 회피로 8 → 9 → 10 → 11처럼 선형 증가한다. 같은 출발값 8에서 느린 출발이었다면 8 → 16 → 32지만, 혼잡 회피는 8 → 9 → 10이다. 계산형 문제는 문제에 적힌 전환 규칙(임계치와 같을 때 어떻게 하는지)을 그대로 따른다.",
+k:"임계치 전: ×2 / 임계치부터: +1 → 1, 2, 4, 8, 9, 10, 11",
+r:"강의 T 35~36쪽"},
+
+{q:"강의에서 설명한 TCP 혼잡 감지(congestion detection)와 그 이후 동작으로 옳은 것은?",
+o:[["재전송 타이머가 만료(타임아웃)되면 느린 출발로 돌아가고, 같은 번호의 중복 ACK를 3개 받으면 빠른 재전송·회복을 거쳐 혼잡 회피로 이어진다.","정답."],
+["새 데이터를 확인하는 정상 ACK가 3번 연속 도착하면 혼잡이 발생했다고 판단한다.","정상적으로 전진하는 ACK는 혼잡 신호가 아니다. ‘중복’ ACK여야 한다."],
+["타임아웃이 발생해도 cwnd를 그대로 유지하고 혼잡 회피를 계속한다.","타임아웃은 심각한 혼잡 신호이므로 작은 cwnd의 느린 출발로 되돌아간다."],
+["중복 ACK 3개는 수신 버퍼가 찼다는 흐름제어 신호이므로 수신 윈도우만 줄인다.","중복 ACK는 중간 세그먼트의 손실을 의심하는 신호로 혼잡제어와 연결된다."],
+["혼잡이 감지되면 송신 측은 RST로 연결을 끊고 3-way 핸드셰이킹부터 다시 한다.","연결을 끊지 않는다. cwnd와 임계치를 조정해 전송량만 줄인다."]],
+a:0,
+e:"자료는 혼잡 감지 사건으로 타임아웃과 ‘ACK 세 번’을 든다. 여기서 세 번은 같은 누락 지점을 알리는 ‘중복 ACK 3개’로 해석해야 한다(예: ACK 701을 받은 뒤 같은 701이 세 번 더 옴). 타임아웃은 강한 혼잡 신호이므로 느린 출발로 돌아가고, 중복 ACK는 뒤쪽 세그먼트들이 계속 도착하고 있다는 뜻이므로 빠진 세그먼트를 바로 재전송(빠른 재전송)한 뒤 혼잡 회피로 이어진다. 임계치를 얼마로 줄이는지 같은 세부 수치는 TCP 변형과 문제 조건에 따른다.",
+k:"타임아웃 → 느린 출발 재시작 / 중복 ACK 3개 → 빠른 재전송·회복 → 혼잡 회피. ‘정상 ACK 3개’와 혼동 금지",
+r:"강의 T 32~33·37쪽 · RFC 5681 보충"},
+
+{q:"다음 규칙을 따른다.<div class='box'>· 타임아웃 시: 임계치 = 그 순간 cwnd의 1/2, cwnd = 1 MSS로 느린 출발 재시작<br>· 임계치 전에는 RTT마다 2배, 임계치에 도달한 다음 RTT부터 1 MSS씩 증가</div>혼잡 회피 중 cwnd = <b>16 MSS</b>에서 타임아웃이 발생했다. 새 임계치와, 타임아웃 직후부터 손실 없이 4 RTT 동안의 cwnd 변화로 옳은 것은?",
+o:[["임계치 16 / 1 → 2 → 4 → 8 → 16","임계치를 절반으로 줄이지 않았다."],
+["임계치 8 / 8 → 9 → 10 → 11 → 12","cwnd를 1로 줄이지 않고 임계치에서 시작했다. 주어진 타임아웃 규칙과 다르다."],
+["임계치 8 / 1 → 2 → 4 → 8 → 9","정답. 16의 절반인 8이 새 임계치이고, 8에 도달한 뒤에는 +1씩 증가한다."],
+["임계치 8 / 1 → 2 → 3 → 4 → 5","느린 출발 구간은 지수 증가다."],
+["임계치 8 / 16 → 17 → 18 → 19 → 20","타임아웃 후 cwnd를 줄이지 않았다."]],
+a:2,
+e:"타임아웃 순간 cwnd = 16이므로 새 임계치 = 8, cwnd = 1로 느린 출발을 다시 시작한다. 이후 1 → 2 → 4 → 8(임계치 도달) → 9(혼잡 회피, +1)이다. 시험에서 규칙이 주어지면 다른 TCP 변형의 공식을 끼워 넣지 말고 문제의 규칙을 그대로 적용하는 것이 계산형의 핵심이다.",
+k:"타임아웃: 임계치 = cwnd ÷ 2, cwnd = 1 → 느린 출발(×2) → 임계치에서 혼잡 회피(+1)로 전환",
+r:"강의 T 35~37쪽 (규칙은 문제에 제시)"}
+]);
+</script>
+
+<script>
+add("beb",[
+{q:"CSMA/CD의 <b>이진지수 백오프</b>에 대한 강의 자료의 설명으로 옳은 것은? (n = 연속 충돌 횟수)",
+o:[["n번 충돌하면 정확히 2^n초 동안 기다린 뒤 재전송한다.","대기 시간은 무작위로 고른 k에 슬롯 시간(512비트 시간)을 곱한 값이다."],
+["m = min(n, 16)이고, 1부터 2^m 사이의 정수 k를 고른다.","m의 상한은 10이고, k의 범위는 0부터 2^m − 1까지다."],
+["k × 512바이트 시간만큼 기다린다.","단위는 512‘비트’ 시간(= 64바이트 시간)이다."],
+["충돌이 반복될수록 선택 범위를 줄여 더 빨리 재전송한다.","반대로 범위를 넓혀 여러 노드가 같은 시점에 재전송할 확률을 낮춘다."],
+["m = min(n, 10)으로 정하고 0 ~ 2^m − 1 중 정수 k를 무작위로 골라 k × 512비트 시간 대기하며, 16번 연속 충돌하면 전송을 포기한다.","정답."]],
+a:4,
+e:"충돌한 노드들이 같은 시간만 기다리면 또 충돌한다. 그래서 연속 충돌 횟수 n이 늘수록 무작위 선택 범위(0 ~ 2^m − 1)를 두 배씩 넓혀 서로 다른 시점을 고를 가능성을 높인다. 범위는 m = 10(0~1023)에서 더 커지지 않고, 16번 연속 충돌하면 그 프레임 전송을 포기한다. 512비트 시간을 초로 바꾸려면 전송률로 나눈다(512 ÷ R초).",
+k:"n → m = min(n, 10) → k ∈ [0, 2^m − 1] → k × 512/R초 대기 → 16회 연속 충돌이면 포기",
+r:"강의 M 12쪽"},
+
+{q:"10 Mbps 이더넷에서 한 스테이션이 <b>3회 연속 충돌</b>한 뒤 k = 5를 선택했다. 백오프 대기 시간은?",
+o:[["153.6 μs","n = 3을 슬롯 수로 착각했다(3 × 51.2 μs)."],
+["256 μs","정답. 5 × 51.2 μs = 256 μs."],
+["358.4 μs","k의 최댓값 7을 곱했다(7 × 51.2 μs)."],
+["25.6 μs","100 Mbps의 슬롯 시간(5.12 μs)을 썼다."],
+["2.56 ms","슬롯 시간을 512 μs로 잘못 계산했다."]],
+a:1,
+e:"m = min(3, 10) = 3이므로 k는 0~7 중 하나다. 슬롯 시간 = 512비트 ÷ (10 × 10^6 bps) = 51.2 μs. k = 5를 골랐으므로 5 × 51.2 = 256 μs를 기다린다. 충돌 횟수 n은 선택 ‘범위’를 정하고, 실제 대기 시간은 무작위로 고른 k가 정한다.",
+k:"10 Mbps: 1비트 0.1 μs · 슬롯(512비트) 51.2 μs · IFG(96비트) 9.6 μs / 100 Mbps: 슬롯 5.12 μs",
+r:"강의 M 11~12쪽"},
+
+{q:"100 Mbps 이더넷에서 <b>12회 연속 충돌</b>이 발생했다. 이진지수 백오프의 k 최댓값과 가능한 최대 대기 시간은?",
+o:[["k 최대 4095 / 4095 × 5.12 μs = 20,966.4 μs","m은 10을 넘지 않으므로 2^12 − 1을 쓰면 안 된다."],
+["k 최대 1024 / 1024 × 5.12 μs = 5,242.88 μs","k의 최댓값은 2^m − 1 = 1023이다."],
+["k 최대 1023 / 1023 × 51.2 μs = 52,377.6 μs","51.2 μs는 10 Mbps의 슬롯 시간이다."],
+["k 최대 1023 / 1023 × 5.12 μs = 5,237.76 μs (약 5.24 ms)","정답."],
+["12회 충돌했으므로 이미 전송을 포기한다.","포기 조건은 16회 연속 충돌이다."]],
+a:3,
+e:"m = min(12, 10) = 10이므로 k의 범위는 0~1023, 최댓값은 1023이다. 100 Mbps에서 슬롯 시간은 512 ÷ 10^8초 = 5.12 μs이므로 최대 대기는 1023 × 5.12 = 5,237.76 μs다. 아직 16회가 아니므로 재시도한다. m의 상한(10)과 포기 조건(16회)은 서로 다른 제한이다.",
+k:"m 상한 10(k 최대 1023) ≠ 포기 조건 16회. 최댓값은 2^m − 1, 후보 개수는 2^m",
+r:"강의 M 12쪽"}
+]);
+</script>
+
+<script>
+add("mail",[
+{q:"메일 한 통이 전달되는 구간별 프로토콜로 옳은 것은?<div class='box'>(가) 발신 클라이언트 → 발신 메일 서버<br>(나) 발신 메일 서버 → 수신 메일 서버<br>(다) 수신 메일 서버 → 수신 클라이언트(메일 읽기)</div>",
+o:[["(가) SMTP, (나) SMTP, (다) POP3 또는 IMAP","정답."],
+["(가) SMTP, (나) POP3, (다) IMAP","서버 간 전달은 SMTP다."],
+["(가) POP3, (나) SMTP, (다) SMTP","발신은 SMTP, 사용자가 메일을 읽을 때는 POP3/IMAP이다."],
+["(가) IMAP, (나) SMTP, (다) POP3","IMAP은 발신용이 아니라 서버 사서함 접근용이다."],
+["(가) SMTP, (나) IMAP, (다) SMTP","IMAP과 SMTP의 위치가 뒤바뀌었다."]],
+a:0,
+e:"SMTP는 메일을 ‘보내고 전달하는’ 프로토콜로, 사용자가 메일 서버에 제출할 때와 서버끼리 전달할 때 모두 쓴다. 수신 메일 서버에 쌓인 메일을 사용자가 가져오거나 관리할 때는 POP3 또는 IMAP을 쓴다. 그래서 수신 메일 서버도 다른 서버로부터 메일을 받을 때는 SMTP를 쓴다는 점을 기억한다.",
+k:"보내기·서버 간 전달 = SMTP(TCP 25) / 꺼내 읽기 = POP3(TCP 110)·IMAP(TCP 143)",
+r:"강의 A 22~25쪽"},
+
+{q:"POP3와 IMAP에 대한 설명으로 옳은 것은?",
+o:[["POP3는 TCP 143, IMAP은 TCP 110을 사용한다.","번호를 바꿨다. POP3는 110, IMAP은 143이다."],
+["IMAP은 사용자가 메일을 보낼 때 쓰는 발신 프로토콜이다.","발신은 SMTP다. IMAP은 받은 메일에 접근·관리하는 프로토콜이다."],
+["POP3(TCP 110)는 서버의 메일을 클라이언트로 내려받는 방식이 중심이고, IMAP(TCP 143)은 서버 사서함을 중심으로 관리해 여러 기기에서 같은 메일함을 쓰기에 알맞다.","정답."],
+["여러 기기에서 폴더·읽음 상태를 맞추는 데에는 POP3가 IMAP보다 적합하다.","서버 사서함 중심의 IMAP이 여러 기기 동기화에 적합하다."],
+["POP3와 IMAP은 빠른 전송을 위해 UDP를 사용한다.","둘 다 TCP를 사용한다."]],
+a:2,
+e:"강의의 핵심 비교는 ‘내려받기 중심(POP3)’ 대 ‘서버 사서함 관리 중심(IMAP)’이다. POP3는 메일을 한 기기로 가져와 다루는 단순한 방식이고, IMAP은 메시지와 폴더·읽음 상태를 서버에 두고 여러 클라이언트가 접근해 같은 상태를 본다. 둘 다 TCP 위에서 동작한다.",
+k:"POP3 110 = 다운로드 중심 / IMAP 143 = 서버 관리·여러 기기 / 둘 다 TCP",
+r:"강의 A 24~25쪽"},
+
+{q:"스마트폰과 노트북에서 같은 메일함을 쓰려는 상황과 메일 프로토콜에 대한 설명으로 <u>옳지 않은</u> 것은?",
+o:[["두 기기에서 같은 메일함 상태를 유지하려면 IMAP이 적합하다.","옳은 설명."],
+["IMAP을 선택해도 메일을 보낼 때는 여전히 SMTP가 필요하다.","옳은 설명. 받는 방식의 선택과 보내는 방식은 별개다."],
+["메일 서버 사이의 전달도 SMTP가 담당하므로 수신 메일 서버도 SMTP로 메일을 받는다.","옳은 설명."],
+["SMTP의 대표 포트는 TCP 25이다.","옳은 설명."],
+["POP3는 발신 메일 서버가 수신 메일 서버로 메일을 전달할 때 사용하는 프로토콜이다.","정답(틀린 진술). 서버 간 전달은 SMTP이고, POP3는 사용자가 서버의 메일을 가져올 때 쓴다."]],
+a:4,
+e:"SMTP와 POP3/IMAP은 서로 보완 관계다. SMTP는 보내는 구간(클라이언트→서버, 서버→서버), POP3/IMAP은 사용자가 자기 사서함에 접근하는 구간을 맡는다. 여러 기기를 쓰면 서버 중심인 IMAP이 알맞고, 발송은 계속 SMTP가 맡는다. 참고로 강의(A 25쪽)의 ‘IMAP은 내 컴퓨터에서 지워도 서버에 남는다’는 전형적인 경우의 설명이며, IMAP도 서버의 메시지 삭제를 지원하므로 서술형에서 ‘절대’라고 단정하지 않는 편이 안전하다.",
+k:"여러 기기 = IMAP + 발송은 SMTP. ‘POP3/IMAP으로 보낸다’, ‘서버는 SMTP로 메일을 받지 않는다’는 오답 패턴",
+r:"강의 A 22~25쪽 · RFC 9051 보충"}
+]);
+</script>
+</body>
+</html>
